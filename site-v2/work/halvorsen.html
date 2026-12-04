@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halvorsen Plumbing</title>
+<link rel="stylesheet" href="../assets/phosphor.css">
+<style>
+/*
+  VOICE: direct, calm in an emergency, no fluff
+  IDEA: the dispatch board in a service van
+  PICTURE: a working booking panel with today's open slots
+  COLOUR and TYPE: white, ink, cobalt; Archivo black + Archivo
+  LAYOUT: headline left, booking panel right, service grid, service-area band
+*/
+@font-face { font-family: "Archivo"; font-weight: 400; src: url("../assets/fonts/archivo-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Archivo"; font-weight: 600; src: url("../assets/fonts/archivo-latin-600-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Archivo"; font-weight: 800; src: url("../assets/fonts/archivo-latin-800-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Archivo"; font-weight: 900; src: url("../assets/fonts/archivo-latin-900-normal.woff2") format("woff2"); font-display: swap; }
+:root { color-scheme: light; --bg: #ffffff; --ink: #0d1424; --muted: #4c5569; --cobalt: #1f4fe0; --cobalt-2: #183fb5; --soft: #eef2fd; --line: #dde3f0; }
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+body { font-family: "Archivo", system-ui, sans-serif; background: var(--bg); color: var(--ink); overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+h1, h2, h3 { line-height: 1; letter-spacing: -0.02em; }
+p { line-height: 1.6; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; min-height: 48px; border-radius: 8px; font-weight: 800; font-size: 16px; white-space: nowrap; border: 0; cursor: pointer; font-family: inherit; }
+.btn-cobalt { background: var(--cobalt); color: #fff; }
+.btn-cobalt:hover { background: var(--cobalt-2); }
+.btn-line { box-shadow: inset 0 0 0 2px var(--ink); }
+.topbar { background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; }
+.topbar .wrap { display: flex; justify-content: space-between; gap: 16px; padding-block: 10px; flex-wrap: wrap; }
+.topbar i { color: #8fb0ff; }
+nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { font-weight: 900; font-size: 24px; letter-spacing: -0.03em; display: flex; align-items: center; gap: 10px; min-height: 48px; }
+@media (max-width: 420px) { .brand { font-size: 20px; } nav .btn { padding: 12px 16px; } .hero h1 { font-size: clamp(38px, 11vw, 52px); } }
+.brand i { background: var(--cobalt); color: #fff; border-radius: 8px; padding: 6px; font-size: 22px; }
+nav ul { display: flex; gap: 28px; list-style: none; font-weight: 600; color: var(--muted); }
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; padding: 40px 0 88px; }
+.hero h1 { font-weight: 900; font-size: clamp(46px, 6vw, 84px); text-transform: uppercase; letter-spacing: -0.03em; margin-bottom: 22px; }
+.hero h1 span { color: var(--cobalt); }
+.hero p { font-size: 19px; max-width: 34ch; margin-bottom: 30px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.panel { background: var(--cobalt); color: #fff; border-radius: 16px; padding: 32px; box-shadow: 0 30px 60px -30px rgba(31,79,224,.6); }
+.panel h2 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+.panel p { color: #d6e0ff; margin-bottom: 22px; }
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+.slot { background: rgba(255,255,255,.12); border: 1.5px solid rgba(255,255,255,.25); color: #fff; border-radius: 8px; min-height: 52px; font: 700 16px "Archivo", sans-serif; cursor: pointer; }
+.slot[aria-pressed=true] { background: #fff; color: var(--cobalt); border-color: #fff; }
+.slot:disabled { opacity: .35; cursor: not-allowed; text-decoration: line-through; }
+.panel .btn { width: 100%; justify-content: center; background: var(--ink); color: #fff; }
+.panel .msg { margin: 14px 0 0; font-weight: 600; color: #fff; min-height: 1.6em; }
+.strip { background: var(--soft); }
+.strip .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-block: 28px; }
+.strip div { display: flex; gap: 14px; align-items: center; font-weight: 700; }
+.strip i { font-size: 30px; color: var(--cobalt); }
+section { padding: 104px 0; }
+section > .wrap > h2 { font-size: clamp(36px, 4.4vw, 56px); font-weight: 900; margin-bottom: 44px; max-width: 18ch; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.svc { border: 1.5px solid var(--line); border-radius: 12px; padding: 28px; }
+.svc i { font-size: 34px; color: var(--cobalt); margin-bottom: 18px; display: block; }
+.svc h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+.svc.hot { background: var(--ink); border-color: var(--ink); color: #fff; }
+.svc.hot p { color: #b8c0d4; }
+.svc.hot i { color: #8fb0ff; }
+.area { background: var(--ink); color: #fff; }
+.area .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; }
+.area h2 { font-size: clamp(36px, 4.4vw, 56px); font-weight: 900; margin-bottom: 16px; }
+.area p { color: #b8c0d4; }
+.towns { display: flex; flex-wrap: wrap; gap: 10px; }
+.towns span { border: 1.5px solid #2c3954; border-radius: 999px; padding: 10px 16px; font-weight: 600; }
+footer { padding: 36px 0 110px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: 15px; }
+.ribbon { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 30; background: #111; color: #fafaf9; border-radius: 999px; padding: 10px 10px 10px 20px; display: flex; gap: 14px; align-items: center; font: 500 14px system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,.3); white-space: nowrap; }
+.ribbon a { background: #ff5a1f; color: #111; padding: 8px 14px; border-radius: 999px; font-weight: 600; }
+@media (max-width: 900px) {
+  nav ul { display: none; }
+  .hero, .area .wrap { grid-template-columns: minmax(0, 1fr); }
+  .grid, .strip .wrap { grid-template-columns: minmax(0, 1fr); }
+  section { padding: 72px 0; }
+  .ribbon span { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><i class="ph ph-siren"></i> 24/7 emergency service</span><span>(414) 555-0148</span></div></div>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><i class="ph ph-wrench"></i>HALVORSEN</a>
+    <ul><li><a href="#services">Services</a></li><li><a href="#area">Service area</a></li><li><a href="#book">Book</a></li></ul>
+    <a class="btn btn-cobalt" href="#book"><i class="ph ph-phone"></i>Call now</a>
+  </nav>
+  <div class="hero" id="book">
+    <div>
+      <h1>Leak? No heat? <span>We'll be there today.</span></h1>
+      <p>Family-run plumbing and heating for Milwaukee homes. Upfront prices before any work starts.</p>
+      <div class="ctas"><a class="btn btn-cobalt" href="#book"><i class="ph ph-phone"></i>(414) 555-0148</a><a class="btn btn-line" href="#services">See services</a></div>
+    </div>
+    <div class="panel">
+      <h2>Book a visit today</h2>
+      <p>Pick an open arrival window. We call to confirm.</p>
+      <div class="slots" id="slots">
+        <button class="slot" type="button" disabled>8 am</button>
+        <button class="slot" type="button" aria-pressed="false">10 am</button>
+        <button class="slot" type="button" disabled>12 pm</button>
+        <button class="slot" type="button" aria-pressed="false">2 pm</button>
+        <button class="slot" type="button" aria-pressed="false">4 pm</button>
+        <button class="slot" type="button" aria-pressed="false">6 pm</button>
+      </div>
+      <button class="btn" type="button" id="bookBtn">Hold this time <i class="ph ph-arrow-right"></i></button>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </div>
+</div>
+
+<div class="strip"><div class="wrap">
+  <div><i class="ph ph-currency-dollar"></i>Upfront, flat pricing</div>
+  <div><i class="ph ph-clock-countdown"></i>Same-day appointments</div>
+  <div><i class="ph ph-house-line"></i>Shoe covers, clean work</div>
+</div></div>
+
+<section id="services">
+  <div class="wrap">
+    <h2>What we fix, every day.</h2>
+    <div class="grid">
+      <div class="svc hot"><i class="ph ph-siren"></i><h3>Emergency repair</h3><p>Burst pipes and floods, any hour.</p></div>
+      <div class="svc"><i class="ph ph-drop"></i><h3>Leaks and drips</h3><p>Faucets, pipes, and fixtures.</p></div>
+      <div class="svc"><i class="ph ph-toilet"></i><h3>Clogs and drains</h3><p>Kitchen, bath, and sewer lines.</p></div>
+      <div class="svc"><i class="ph ph-thermometer-hot"></i><h3>Water heaters</h3><p>Repair, replace, and tankless installs.</p></div>
+      <div class="svc"><i class="ph ph-fire"></i><h3>Furnaces and boilers</h3><p>Tune-ups and no-heat calls.</p></div>
+      <div class="svc"><i class="ph ph-snowflake"></i><h3>Frozen pipes</h3><p>Thawing and winter prep.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="area" id="area">
+  <div class="wrap">
+    <div><h2>Close by, all over town.</h2><p>Most calls reached within two hours across Milwaukee County.</p></div>
+    <div class="towns"><span>Bay View</span><span>Riverwest</span><span>Wauwatosa</span><span>Shorewood</span><span>West Allis</span><span>Whitefish Bay</span><span>Cudahy</span><span>Greenfield</span></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Halvorsen Plumbing and Heating</span><span>Sample business details for this concept.</span></div></footer>
+
+<div class="ribbon"><span>Concept site by Main Door Studio</span><a href="../index.html#work">Back to our work</a></div>
+
+<script>
+{
+  const slots = [...document.querySelectorAll('#slots .slot:not(:disabled)')];
+  const msg = document.getElementById('msg');
+  slots.forEach((s) => s.addEventListener('click', () => {
+    slots.forEach((o) => o.setAttribute('aria-pressed', String(o === s)));
+    msg.textContent = '';
+  }));
+  document.getElementById('bookBtn').addEventListener('click', () => {
+    const picked = slots.find((s) => s.getAttribute('aria-pressed') === 'true');
+    msg.textContent = picked ? 'Held for ' + picked.textContent + '. This is a demo, so no booking was made.' : 'Pick a time first.';
+  });
+}
+</script>
+</body>
+</html>
