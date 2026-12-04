@@ -58,22 +58,22 @@
 
   /* Nav */
   header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-  nav { height: 68px; display: flex; align-items: center; justify-content: space-between; }
-  nav .logo img { height: 38px; filter: var(--logo-filter); }
+  nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+  nav .logo img { height: 50px; filter: var(--logo-filter); }
   nav ul { display: flex; gap: 30px; list-style: none; font-size: 15px; font-weight: 500; }
   nav ul a { color: var(--ink-2); transition: color .2s; }
   nav ul a:hover { color: var(--ink); }
   nav .btn { padding: 10px 18px; font-size: 15px; }
 
   /* Hero: asymmetric split */
-  .hero { padding: 72px 0 88px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; min-height: calc(100dvh - 68px); }
+  .hero { padding: 72px 0 88px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; min-height: calc(100dvh - 76px); }
   .hero h1 { font-size: clamp(42px, 5.4vw, 72px); font-weight: 800; letter-spacing: -0.045em; margin-bottom: 24px; }
   .hero h1 span { color: var(--accent); }
   .hero p { font-size: 19px; max-width: 30ch; margin-bottom: 36px; }
   .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
   .hero > * { min-width: 0; }
   .hero-visual { position: relative; }
-  .hero-visual img { width: 100%; aspect-ratio: 5/6; max-height: 74dvh; object-fit: cover; border-radius: var(--radius); filter: grayscale(1) contrast(1.05); }
+  .hero-visual img { width: 100%; aspect-ratio: 5/6; max-height: 74dvh; object-fit: cover; object-position: 60% center; border-radius: var(--radius); }
   .hero-visual .door-frame { position: absolute; inset: auto -18px -18px auto; width: 46%; aspect-ratio: 3/4; border-radius: var(--radius); background: var(--accent); z-index: -1; }
 
   /* Marquee (the only one on the page) */
@@ -94,7 +94,7 @@
   .cell i.ph { font-size: 30px; margin-bottom: 20px; display: block; }
   .cell-main { grid-row: span 2; background: var(--ink); color: var(--bg); display: flex; flex-direction: column; justify-content: flex-end; min-height: 520px; padding: 0; }
   .bento > * { min-width: 0; }
-  .cell-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; filter: grayscale(1); }
+  .cell-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .7; }
   .cell-main .txt { position: relative; padding: 36px; background: linear-gradient(to top, rgba(17,17,17,.92) 40%, transparent); }
   .cell-main p { color: #cfcfca; max-width: 42ch; }
   .cell-main h3 { color: #fafaf9; font-size: 34px; }
@@ -113,7 +113,7 @@
 
   /* Why AI: statement split with image */
   .why { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-  .why img { border-radius: var(--radius); aspect-ratio: 1/1; object-fit: cover; width: 100%; filter: grayscale(1); }
+  .why img { border-radius: var(--radius); aspect-ratio: 1/1; object-fit: cover; width: 100%; }
   .why h2 { margin-bottom: 24px; }
   .why ul { list-style: none; margin-top: 32px; display: grid; gap: 18px; }
   .why li { display: flex; gap: 14px; align-items: flex-start; font-size: 17px; line-height: 1.5; }
@@ -186,7 +186,7 @@
 
   footer { border-top: 1px solid var(--line); padding: 48px 0; margin-top: 120px; }
   footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
-  footer img { height: 34px; filter: var(--logo-filter); }
+  footer img { height: 48px; filter: var(--logo-filter); }
   footer .links { display: flex; gap: 28px; font-size: 15px; color: var(--ink-2); }
   footer small { color: var(--ink-2); font-size: 14px; }
 
@@ -252,8 +252,8 @@
       </div>
       <div class="hero-visual reveal" style="--i:2">
         <div class="door-frame"></div>
-        <!-- TODO: replace with a real photo of a local storefront door, 1200x1500 -->
-        <img src="https://picsum.photos/seed/main-door-storefront/1200/1500" alt="A storefront entrance on a city street" width="1200" height="1500" fetchpriority="high">
+        <!-- Placeholder stock photo (MIT, Start Bootstrap). Replace with a real client photo. -->
+        <img src="{{PHOTO:hero-shop-owner.jpg}}" alt="A smiling shop owner behind the counter of a cafe" width="1200" height="800" fetchpriority="high">
       </div>
     </div>
   </div>
@@ -274,7 +274,7 @@
       <div class="bento">
         <div class="cell cell-main reveal">
           <!-- TODO: replace with a real project screenshot once the first client launches -->
-          <img src="https://picsum.photos/seed/main-door-laptop-design/1200/1100" alt="" loading="lazy">
+          <img src="{{PHOTO:laptop-desk.jpg}}" alt="" loading="lazy">
           <div class="txt">
             <h3>New websites</h3>
             <p>Designed around what your customers need to see first. Fast on every phone, easy for you to update.</p>
@@ -308,8 +308,8 @@
 
   <section>
     <div class="wrap why">
-      <!-- TODO: replace with a photo of you at work -->
-      <img class="reveal" src="https://picsum.photos/seed/main-door-workspace/1000/1000" alt="A designer's desk with a laptop" loading="lazy">
+      <!-- Placeholder stock photo. Replace with a photo of you at work. -->
+      <img class="reveal" src="{{PHOTO:code-screen.jpg}}" alt="Code for a website on a computer screen" loading="lazy">
       <div class="reveal" style="--i:1">
         <h2>AI does the heavy lifting. You get the savings.</h2>
         <p>Big agencies charge for hours. We use AI tools to cut the slow parts, so you pay less and launch sooner.</p>
