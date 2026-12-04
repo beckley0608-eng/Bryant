@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Main Door Studio | Websites that bring customers in</title>
+<meta name="description" content="Main Door Studio designs fast, modern websites for local businesses. Built with AI, finished by hand. Book a free call.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<style>
+  /* Tokens: light default, dark via prefers-color-scheme. One accent, locked. */
+  :root {
+    --bg: #fafaf9;
+    --surface: #f1f1ef;
+    --surface-2: #e7e7e4;
+    --ink: #111111;
+    --ink-2: #4a4a48;
+    --line: #dcdcd8;
+    --accent: #ff5a1f;
+    --on-accent: #111111;
+    --radius: 12px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --logo-filter: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f0f0e;
+      --surface: #191918;
+      --surface-2: #232321;
+      --ink: #f3f3f1;
+      --ink-2: #a9a9a4;
+      --line: #2c2c2a;
+      --logo-filter: invert(1);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Geist", system-ui, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  .hero-visual img, .cell-main img, .why img { background: var(--surface-2); }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  h1, h2, h3 { letter-spacing: -0.03em; line-height: 1.05; }
+  h2 { font-size: clamp(32px, 4.2vw, 52px); font-weight: 700; }
+  p { color: var(--ink-2); line-height: 1.6; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: var(--radius); font-weight: 600; font-size: 16px; white-space: nowrap; transition: transform .25s var(--ease), background .25s var(--ease); cursor: pointer; border: 0; font-family: inherit; }
+  .btn:active { transform: translateY(1px) scale(0.98); }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { background: #ff6f3b; }
+  .btn-secondary { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .btn-secondary:hover { background: var(--surface); }
+  .btn i { font-size: 18px; transition: transform .25s var(--ease); }
+  .btn:hover i { transform: translateX(3px); }
+
+  /* Nav */
+  header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  nav { height: 68px; display: flex; align-items: center; justify-content: space-between; }
+  nav .logo img { height: 38px; filter: var(--logo-filter); }
+  nav ul { display: flex; gap: 30px; list-style: none; font-size: 15px; font-weight: 500; }
+  nav ul a { color: var(--ink-2); transition: color .2s; }
+  nav ul a:hover { color: var(--ink); }
+  nav .btn { padding: 10px 18px; font-size: 15px; }
+
+  /* Hero: asymmetric split */
+  .hero { padding: 72px 0 88px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; min-height: calc(100dvh - 68px); }
+  .hero h1 { font-size: clamp(42px, 5.4vw, 72px); font-weight: 800; letter-spacing: -0.045em; margin-bottom: 24px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 19px; max-width: 30ch; margin-bottom: 36px; }
+  .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero > * { min-width: 0; }
+  .hero-visual { position: relative; }
+  .hero-visual img { width: 100%; aspect-ratio: 5/6; max-height: 74dvh; object-fit: cover; border-radius: var(--radius); filter: grayscale(1) contrast(1.05); }
+  .hero-visual .door-frame { position: absolute; inset: auto -18px -18px auto; width: 46%; aspect-ratio: 3/4; border-radius: var(--radius); background: var(--accent); z-index: -1; }
+
+  /* Marquee (the only one on the page) */
+  .marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; padding: 22px 0; }
+  .marquee-track { display: flex; gap: 56px; width: max-content; animation: slide 38s linear infinite; }
+  .marquee span { font-size: 22px; font-weight: 600; color: var(--ink-2); white-space: nowrap; display: inline-flex; align-items: center; gap: 56px; }
+  .marquee span::after { content: ""; width: 8px; height: 8px; background: var(--accent); border-radius: 2px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  section { padding: 120px 0; }
+
+  /* Services bento: 3 items, 3 cells */
+  .services-head { max-width: 640px; margin-bottom: 48px; }
+  .services-head p { margin-top: 16px; font-size: 18px; }
+  .bento { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: auto auto; gap: 16px; }
+  .cell { border-radius: var(--radius); padding: 32px; position: relative; overflow: hidden; }
+  .cell h3 { font-size: 26px; font-weight: 700; margin-bottom: 10px; }
+  .cell i.ph { font-size: 30px; margin-bottom: 20px; display: block; }
+  .cell-main { grid-row: span 2; background: var(--ink); color: var(--bg); display: flex; flex-direction: column; justify-content: flex-end; min-height: 520px; padding: 0; }
+  .bento > * { min-width: 0; }
+  .cell-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; filter: grayscale(1); }
+  .cell-main .txt { position: relative; padding: 36px; background: linear-gradient(to top, rgba(17,17,17,.92) 40%, transparent); }
+  .cell-main p { color: #cfcfca; max-width: 42ch; }
+  .cell-main h3 { color: #fafaf9; font-size: 34px; }
+  .cell-redesign { background: var(--surface); }
+  .cell-care { background: var(--accent); color: var(--on-accent); }
+  .cell-care p { color: #2a1206; }
+
+  /* Process: four verbs in a row */
+  .process { background: var(--surface); }
+  .process h2 { margin-bottom: 64px; max-width: 18ch; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .step { border-top: 2px solid var(--ink); padding-top: 24px; }
+  .step h3 { font-size: 30px; font-weight: 700; margin-bottom: 12px; }
+  .step p { font-size: 16px; }
+  .step .when { font-size: 14px; font-weight: 600; color: var(--ink); margin-top: 14px; }
+
+  /* Why AI: statement split with image */
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .why img { border-radius: var(--radius); aspect-ratio: 1/1; object-fit: cover; width: 100%; filter: grayscale(1); }
+  .why h2 { margin-bottom: 24px; }
+  .why ul { list-style: none; margin-top: 32px; display: grid; gap: 18px; }
+  .why li { display: flex; gap: 14px; align-items: flex-start; font-size: 17px; line-height: 1.5; }
+  .why li i { color: var(--accent); font-size: 22px; flex: none; margin-top: 1px; }
+
+  /* Pricing: featured middle, asymmetric */
+  .pricing h2 { margin-bottom: 16px; }
+  .pricing .lead { margin-bottom: 56px; font-size: 18px; max-width: 52ch; }
+  .plans { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 16px; align-items: stretch; }
+  .plan { border: 1.5px solid var(--line); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; }
+  .plan.featured { background: var(--ink); color: var(--bg); border-color: var(--ink); transform: translateY(-12px); }
+  .plan.featured p, .plan.featured li { color: color-mix(in srgb, var(--bg) 78%, var(--ink)); }
+  .plan .name { font-weight: 600; font-size: 18px; margin-bottom: 18px; }
+  .plan .price { font-size: 48px; font-weight: 800; letter-spacing: -0.04em; }
+  .plan .price small { font-size: 16px; font-weight: 500; letter-spacing: 0; }
+  .plan p.desc { margin: 10px 0 24px; font-size: 15px; }
+  .plan ul { list-style: none; display: grid; gap: 12px; margin-bottom: 32px; flex: 1; }
+  .plan li { display: flex; gap: 10px; font-size: 15px; color: var(--ink-2); }
+  .plan li i { color: var(--accent); font-size: 18px; }
+  .plan .btn { justify-content: center; }
+  .plan.featured .btn-secondary { box-shadow: inset 0 0 0 1.5px var(--bg); color: var(--bg); }
+  .plan.featured .btn-secondary:hover { background: #222; }
+
+  /* FAQ */
+  .faq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 72px; }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-child { border-top: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; padding: 24px 0; font-size: 19px; font-weight: 600; display: flex; justify-content: space-between; gap: 24px; }
+  summary::-webkit-details-marker { display: none; }
+  summary i { transition: transform .3s var(--ease); font-size: 22px; flex: none; }
+  details[open] summary i { transform: rotate(45deg); color: var(--accent); }
+  details p { padding: 0 0 24px; max-width: 60ch; }
+
+  /* Contact: call + quote form */
+  .contact { background: var(--ink); color: var(--bg); border-radius: var(--radius); padding: 72px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; }
+  .contact h2 { color: var(--bg); margin-bottom: 20px; }
+  .contact > div > p { color: color-mix(in srgb, var(--bg) 72%, var(--ink)); font-size: 18px; margin-bottom: 32px; max-width: 36ch; }
+  .contact .call-meta { margin-top: 28px; display: grid; gap: 12px; font-size: 15px; color: color-mix(in srgb, var(--bg) 72%, var(--ink)); }
+  .contact .call-meta div { display: flex; gap: 10px; align-items: center; }
+  .contact .call-meta i { color: var(--accent); font-size: 20px; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .field { display: grid; gap: 8px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-size: 14px; font-weight: 600; color: var(--bg); }
+  input, select, textarea { font: inherit; font-size: 16px; padding: 13px 14px; border-radius: 10px; border: 1.5px solid #555551; background: color-mix(in srgb, var(--ink) 90%, var(--bg)); color: var(--bg); width: 100%; }
+  input::placeholder, textarea::placeholder { color: #9b9b96; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  textarea { min-height: 110px; resize: vertical; }
+  .err { font-size: 13px; color: #ff8a5c; min-height: 0; display: none; }
+  .field.invalid .err { display: block; }
+  .field.invalid input, .field.invalid textarea { border-color: #ff8a5c; }
+  form .btn { grid-column: 1 / -1; justify-content: center; }
+  .success { display: none; grid-column: 1 / -1; padding: 28px; border-radius: var(--radius); background: color-mix(in srgb, var(--ink) 85%, var(--bg)); }
+  .success h3 { color: var(--bg); font-size: 24px; margin-bottom: 8px; }
+  .success p { color: color-mix(in srgb, var(--bg) 72%, var(--ink)); }
+  form.sent .field, form.sent .btn { display: none; }
+  form.sent .success { display: block; }
+
+  @media (prefers-color-scheme: dark) {
+    .cell-main { background: #1b1b1a; }
+    .plan.featured { background: var(--ink); color: #111; }
+    .plan.featured .btn-secondary { box-shadow: inset 0 0 0 1.5px #111; color: #111; }
+    .plan.featured .btn-secondary:hover { background: #ddd; }
+    .contact { background: var(--surface); color: var(--ink); }
+    .contact h2, label, .success h3 { color: var(--ink); }
+    .contact > div > p, .contact .call-meta, .success p { color: var(--ink-2); }
+    .success { background: var(--surface-2); }
+    input, select, textarea { background: var(--bg); color: var(--ink); border-color: #3a3a37; }
+  }
+
+  footer { border-top: 1px solid var(--line); padding: 48px 0; margin-top: 120px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  footer img { height: 34px; filter: var(--logo-filter); }
+  footer .links { display: flex; gap: 28px; font-size: 15px; color: var(--ink-2); }
+  footer small { color: var(--ink-2); font-size: 14px; }
+
+  /* Motion: entrance + scroll reveal, gated by reduced-motion */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
+    .reveal.in { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* Mobile collapse, explicit per section */
+  @media (max-width: 900px) {
+    nav ul { display: none; }
+    .hero, .why, .faq-grid, .contact { grid-template-columns: 1fr; }
+    .hero { min-height: 0; padding: 48px 0 64px; gap: 40px; }
+    .hero-visual .door-frame { inset: auto -10px -10px auto; }
+    .bento { grid-template-columns: 1fr; }
+    .cell-main { grid-row: auto; min-height: 420px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .plans { grid-template-columns: 1fr; }
+    .plan.featured { transform: none; }
+    .contact { padding: 40px 24px; }
+    section { padding: 80px 0; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 18px; }
+    .steps, form { grid-template-columns: 1fr; }
+    nav .btn { padding: 9px 14px; font-size: 14px; }
+    nav .logo img { height: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#"><img src="{{BLACK}}" alt="Main Door Studio"></a>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a class="btn btn-primary" href="#contact">Book a free call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1 class="reveal">Your website is your <span>main door.</span></h1>
+        <p class="reveal" style="--i:1">Fast, modern websites for local businesses. Built with AI, finished by hand, live in weeks.</p>
+        <div class="ctas reveal" style="--i:2">
+          <a class="btn btn-primary" href="#contact">Book a free call <i class="ph ph-arrow-right"></i></a>
+          <a class="btn btn-secondary" href="#quote">Get a quote</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal" style="--i:2">
+        <div class="door-frame"></div>
+        <!-- TODO: replace with a real photo of a local storefront door, 1200x1500 -->
+        <img src="https://picsum.photos/seed/main-door-storefront/1200/1500" alt="A storefront entrance on a city street" width="1200" height="1500" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="Businesses we build for">
+    <div class="marquee-track">
+      <span>Restaurants</span><span>Salons and barbers</span><span>Contractors</span><span>Coffee shops</span><span>Dentists</span><span>Boutiques</span><span>Gyms</span><span>Law offices</span><span>Auto shops</span>
+      <span aria-hidden="true">Restaurants</span><span aria-hidden="true">Salons and barbers</span><span aria-hidden="true">Contractors</span><span aria-hidden="true">Coffee shops</span><span aria-hidden="true">Dentists</span><span aria-hidden="true">Boutiques</span><span aria-hidden="true">Gyms</span><span aria-hidden="true">Law offices</span><span aria-hidden="true">Auto shops</span>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="services-head reveal">
+        <h2>Everything your site needs, one team.</h2>
+        <p>Pick a new build, fix the one you have, or hand us the keys and stop worrying about it.</p>
+      </div>
+      <div class="bento">
+        <div class="cell cell-main reveal">
+          <!-- TODO: replace with a real project screenshot once the first client launches -->
+          <img src="https://picsum.photos/seed/main-door-laptop-design/1200/1100" alt="" loading="lazy">
+          <div class="txt">
+            <h3>New websites</h3>
+            <p>Designed around what your customers need to see first. Fast on every phone, easy for you to update.</p>
+          </div>
+        </div>
+        <div class="cell cell-redesign reveal" style="--i:1">
+          <i class="ph ph-arrows-clockwise"></i>
+          <h3>Redesigns</h3>
+          <p>Turn an old, slow site into one that brings in calls and bookings.</p>
+        </div>
+        <div class="cell cell-care reveal" style="--i:2">
+          <i class="ph ph-shield-check"></i>
+          <h3>Care plans</h3>
+          <p>Hosting, updates, and fixes handled every month. One less thing on your list.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="wrap">
+      <h2 class="reveal">From first call to launch in four steps.</h2>
+      <div class="steps">
+        <div class="step reveal"><h3>Talk</h3><p>A free 20-minute call about your business and your customers.</p><div class="when">Day 1</div></div>
+        <div class="step reveal" style="--i:1"><h3>Plan</h3><p>A clear quote, page list, and look before any work starts.</p><div class="when">Week 1</div></div>
+        <div class="step reveal" style="--i:2"><h3>Build</h3><p>AI speeds up the build. A real designer polishes every page.</p><div class="when">Weeks 2 to 3</div></div>
+        <div class="step reveal" style="--i:3"><h3>Launch</h3><p>Your site goes live, and we show you how to make changes.</p><div class="when">Week 4</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap why">
+      <!-- TODO: replace with a photo of you at work -->
+      <img class="reveal" src="https://picsum.photos/seed/main-door-workspace/1000/1000" alt="A designer's desk with a laptop" loading="lazy">
+      <div class="reveal" style="--i:1">
+        <h2>AI does the heavy lifting. You get the savings.</h2>
+        <p>Big agencies charge for hours. We use AI tools to cut the slow parts, so you pay less and launch sooner.</p>
+        <ul>
+          <li><i class="ph ph-check-circle"></i>A real person designs and checks every page.</li>
+          <li><i class="ph ph-check-circle"></i>You own your site and your domain. No lock-in.</li>
+          <li><i class="ph ph-check-circle"></i>Built to show up on Google Maps and local search.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <h2 class="reveal">Simple pricing.</h2>
+      <p class="lead reveal">Every project starts with a free call and a fixed quote. No surprises.</p>
+      <!-- Prices are example placeholders. Confirm before publishing. -->
+      <div class="plans">
+        <div class="plan reveal">
+          <div class="name">Starter</div>
+          <div class="price">$1,500</div>
+          <p class="desc">A sharp one-page site to get found.</p>
+          <ul>
+            <li><i class="ph ph-check"></i>One-page website</li>
+            <li><i class="ph ph-check"></i>Mobile-first design</li>
+            <li><i class="ph ph-check"></i>Contact form and map</li>
+          </ul>
+          <a class="btn btn-secondary" href="#quote">Get a quote</a>
+        </div>
+        <div class="plan featured reveal" style="--i:1">
+          <div class="name">Growth</div>
+          <div class="price">$3,500</div>
+          <p class="desc">The full site most local businesses need.</p>
+          <ul>
+            <li><i class="ph ph-check"></i>Up to 6 pages</li>
+            <li><i class="ph ph-check"></i>Online booking or ordering</li>
+            <li><i class="ph ph-check"></i>Local search setup</li>
+            <li><i class="ph ph-check"></i>30 days of free changes</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact">Book a free call</a>
+        </div>
+        <div class="plan reveal" style="--i:2">
+          <div class="name">Care plan</div>
+          <div class="price">$99<small> / month</small></div>
+          <p class="desc">We keep it fast, safe, and up to date.</p>
+          <ul>
+            <li><i class="ph ph-check"></i>Hosting and backups</li>
+            <li><i class="ph ph-check"></i>Monthly content updates</li>
+            <li><i class="ph ph-check"></i>Same-week fixes</li>
+          </ul>
+          <a class="btn btn-secondary" href="#quote">Get a quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <h2 class="reveal">Questions owners ask us.</h2>
+      <div class="reveal" style="--i:1">
+        <details><summary>How long does a website take?<i class="ph ph-plus"></i></summary><p>Most sites launch in three to four weeks. A one-page site can be ready in about a week.</p></details>
+        <details><summary>Will my site look like it was made by a robot?<i class="ph ph-plus"></i></summary><p>No. AI helps with the slow parts, like first drafts and code. A designer makes every choice you see and checks every page.</p></details>
+        <details><summary>Do I own my website?<i class="ph ph-plus"></i></summary><p>Yes. Your domain, your content, and your site are yours. If you ever leave, you take it with you.</p></details>
+        <details><summary>Can I make changes myself?<i class="ph ph-plus"></i></summary><p>Yes. We show you how to update text, photos, and hours. Or we do it for you on a care plan.</p></details>
+        <details><summary>What if I already have a website?<i class="ph ph-plus"></i></summary><p>We can redesign it and keep what works, like your address and the pages Google already knows.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" id="contact">
+    <div class="contact reveal">
+      <div>
+        <h2>Let's open the door.</h2>
+        <p>Book a free 20-minute call, or send a few details and get a quote within one business day.</p>
+        <a class="btn btn-primary" href="#">Book a free call <i class="ph ph-calendar-blank"></i></a>
+        <div class="call-meta">
+          <div><i class="ph ph-clock"></i>20 minutes, by phone or video</div>
+          <div><i class="ph ph-hand-heart"></i>No pressure, no sales pitch</div>
+        </div>
+      </div>
+      <form id="quote" novalidate>
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><span class="err">Please add your name.</span></div>
+        <div class="field"><label for="business">Business name</label><input id="business" name="business" autocomplete="organization"></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err">Please add a valid email.</span></div>
+        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field full"><label for="need">What do you need?</label>
+          <select id="need" name="need"><option>A new website</option><option>A redesign</option><option>A care plan</option><option>Not sure yet</option></select></div>
+        <div class="field full"><label for="msg">Tell us about your business</label><textarea id="msg" name="msg" placeholder="What you do, who your customers are, and any sites you like."></textarea></div>
+        <button class="btn btn-primary" type="submit">Get a quote <i class="ph ph-arrow-right"></i></button>
+        <div class="success" role="status"><h3>Thanks, we got it.</h3><p>You'll hear back within one business day with next steps.</p></div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="{{BLACK}}" alt="Main Door Studio">
+    <div class="links"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+    <small>Based in Milwaukee, WI. Building websites everywhere.</small>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal via IntersectionObserver (no scroll listeners).
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // Quote form: inline validation, then success state.
+  const form = document.getElementById('quote');
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    let ok = true;
+    [['name', (v) => v.trim().length > 0], ['email', (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)]].forEach(([id, test]) => {
+      const input = document.getElementById(id);
+      const valid = test(input.value);
+      input.closest('.field').classList.toggle('invalid', !valid);
+      if (!valid) ok = false;
+    });
+    if (ok) form.classList.add('sent');
+  });
+</script>
+</body>
+</html>
