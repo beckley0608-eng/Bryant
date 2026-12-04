@@ -25,22 +25,6 @@
     });
   }
 
-  // Quote form: inline validation, then a success state.
-  const form = document.getElementById('quote');
-  if (form) {
-    form.addEventListener('submit', (ev) => {
-      ev.preventDefault();
-      let ok = true;
-      [['name', (v) => v.trim().length > 0], ['email', (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)]].forEach(([id, test]) => {
-        const input = document.getElementById(id);
-        const valid = test(input.value);
-        input.closest('.field').classList.toggle('invalid', !valid);
-        if (!valid) ok = false;
-      });
-      if (ok) form.classList.add('sent');
-    });
-  }
-
   // Mobile menu.
   const header = document.querySelector('header');
   const menuBtn = document.querySelector('.menu-btn');

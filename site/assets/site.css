@@ -310,3 +310,13 @@ footer .wrap.cols { display: block; }
 .bk-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 footer .wrap { display: block; }
 dialog.booker { margin: auto; }
+
+/* Call agenda (replaces the quote form) */
+.agenda { background: color-mix(in srgb, var(--panel) 88%, #888); border-radius: var(--radius); padding: 36px; align-self: start; }
+.agenda h3 { color: var(--panel-ink); font-size: 22px; margin-bottom: 24px; }
+.agenda ol { list-style: none; counter-reset: a; display: grid; gap: 22px; }
+.agenda li { counter-increment: a; display: grid; grid-template-columns: 40px 1fr; gap: 4px 16px; }
+.agenda li::before { content: counter(a); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #111; display: grid; place-items: center; font-weight: 700; }
+.agenda b { color: var(--panel-ink); font-size: 17px; }
+.agenda span { color: var(--panel-ink-2); font-size: 15px; line-height: 1.5; }
+@media (max-width: 600px) { .agenda { padding: 24px; } }
