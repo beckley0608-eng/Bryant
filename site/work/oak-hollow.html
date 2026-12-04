@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oak Hollow Bakery</title>
+<link rel="stylesheet" href="../assets/phosphor.css">
+<style>
+/*
+  VOICE: warm, neighbourly, a little proud of the bread
+  IDEA: the chalkboard menu by the register
+  PICTURE: real pastry and cafe photography, large
+  COLOUR and TYPE: forest green, pale sage white, amber; DM Serif Display + Geist
+  LAYOUT: split hero, menu board grid, full-bleed visit band
+*/
+@font-face { font-family: "DM Serif Display"; src: url("../assets/fonts/dm-serif-display-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Serif Display"; font-style: italic; src: url("../assets/fonts/dm-serif-display-latin-400-italic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: light; --green: #1e3a2b; --green-2: #2c5440; --paper: #f2f4ef; --amber: #e0a43a; --ink: #15241b; --muted: #4f5f55; }
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+body { font-family: "Geist", system-ui, sans-serif; background: var(--paper); color: var(--ink); overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+h1, h2, h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; line-height: 1.04; letter-spacing: -0.01em; }
+p { line-height: 1.6; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; min-height: 48px; border-radius: 999px; font-weight: 600; font-size: 16px; white-space: nowrap; }
+.btn-amber { background: var(--amber); color: var(--green); }
+.btn-line { box-shadow: inset 0 0 0 1.5px var(--green); color: var(--green); }
+nav { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { font-family: "DM Serif Display", serif; font-size: 28px; color: var(--green); display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.brand i { color: var(--amber); font-size: 30px; }
+nav ul { display: flex; gap: 28px; list-style: none; font-weight: 500; color: var(--muted); }
+.hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; padding: 48px 0 80px; }
+.hero h1 { font-size: clamp(48px, 6.4vw, 86px); color: var(--green); margin-bottom: 22px; }
+.hero h1 em { color: var(--amber); }
+.hero p { font-size: 19px; max-width: 34ch; margin-bottom: 32px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-img { position: relative; }
+.hero-img img { border-radius: 200px 200px 18px 18px; aspect-ratio: 4/5; object-fit: cover; width: 100%; max-height: 640px; }
+.badge { position: absolute; left: -28px; bottom: 40px; background: var(--green); color: var(--paper); border-radius: 18px; padding: 18px 22px; font-weight: 600; box-shadow: 0 20px 40px -20px rgba(0,0,0,.4); }
+.badge small { display: block; color: var(--amber); font-weight: 500; margin-bottom: 2px; }
+.today { background: var(--green); color: var(--paper); }
+.today .wrap { display: flex; justify-content: space-between; gap: 24px; padding-block: 22px; flex-wrap: wrap; font-weight: 500; }
+.today span { display: inline-flex; gap: 10px; align-items: center; }
+.today i { color: var(--amber); font-size: 20px; }
+section { padding: 110px 0; }
+.menu-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
+.menu-head h2 { font-size: clamp(40px, 5vw, 64px); color: var(--green); }
+.board { background: var(--green); border-radius: 22px; padding: 48px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; color: var(--paper); }
+.board h3 { font-size: 30px; color: var(--amber); margin-bottom: 18px; }
+.items { list-style: none; display: grid; gap: 16px; }
+.items li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; }
+.items b { font-weight: 600; font-size: 18px; }
+.items .p { font-weight: 600; white-space: nowrap; }
+.items small { grid-column: 1; color: #b9c8bd; font-size: 14px; }
+.board .side img { border-radius: 16px; aspect-ratio: 4/3; object-fit: cover; width: 100%; margin-bottom: 28px; }
+.visit { position: relative; min-height: 520px; display: grid; align-items: end; color: #fff; }
+.visit img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.visit::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14,28,20,.9), rgba(14,28,20,.15) 70%); }
+.visit .wrap { position: relative; z-index: 1; padding-block: 64px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; width: 100%; }
+.visit h2 { font-size: clamp(40px, 5vw, 64px); }
+.visit p { color: #dfe6e0; }
+.hours { display: grid; grid-template-columns: auto auto; gap: 8px 28px; font-weight: 500; justify-content: start; }
+footer { padding: 40px 0 110px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: 15px; }
+.ribbon { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 30; background: #111; color: #fafaf9; border-radius: 999px; padding: 10px 10px 10px 20px; display: flex; gap: 14px; align-items: center; font: 500 14px "Geist", sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,.3); white-space: nowrap; }
+.ribbon a { background: #ff5a1f; color: #111; padding: 8px 14px; border-radius: 999px; font-weight: 600; }
+@media (max-width: 900px) {
+  nav ul { display: none; }
+  .hero, .board, .visit .wrap { grid-template-columns: minmax(0, 1fr); }
+  .badge { left: 12px; }
+  .board { padding: 28px; }
+  section { padding: 72px 0; }
+  .ribbon span { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><i class="ph ph-bread"></i>Oak Hollow</a>
+    <ul><li><a href="#menu">Menu</a></li><li><a href="#visit">Visit</a></li><li><a href="#menu">Catering</a></li></ul>
+    <a class="btn btn-amber" href="#menu">Order ahead</a>
+  </nav>
+  <div class="hero">
+    <div>
+      <h1>Baked before sunrise. <em>Gone by noon.</em></h1>
+      <p>Butter croissants, sourdough, and good coffee on the corner since 2009. Order ahead and skip the line.</p>
+      <div class="ctas"><a class="btn btn-amber" href="#menu">Order ahead <i class="ph ph-arrow-right"></i></a><a class="btn btn-line" href="#menu">See the menu</a></div>
+    </div>
+    <div class="hero-img">
+      <img src="../assets/photos/bakery-croissant.jpg" alt="A fresh butter croissant on a wooden plate">
+      <div class="badge"><small>Fresh today</small>Almond croissants are back</div>
+    </div>
+  </div>
+</div>
+
+<div class="today">
+  <div class="wrap">
+    <span><i class="ph ph-clock"></i>Open today 6:30 am to 2 pm</span>
+    <span><i class="ph ph-map-pin"></i>East Side, Milwaukee</span>
+    <span><i class="ph ph-phone"></i>(414) 555-0142</span>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="menu-head"><h2>Today's board</h2><a class="btn btn-line" href="#visit">Catering orders</a></div>
+    <div class="board">
+      <div>
+        <h3>From the oven</h3>
+        <ul class="items">
+          <li><b>Butter croissant</b><span class="p">$4.25</span><small>Three days of folding, worth it.</small></li>
+          <li><b>Almond croissant</b><span class="p">$5.50</span><small>Twice baked, frangipane, toasted almonds.</small></li>
+          <li><b>Country sourdough</b><span class="p">$9.00</span><small>Whole loaf, 36-hour ferment.</small></li>
+          <li><b>Cardamom bun</b><span class="p">$4.75</span><small>A Scandinavian nod to the neighborhood.</small></li>
+          <li><b>Seasonal fruit galette</b><span class="p">$6.00</span><small>Whatever the farmers market had.</small></li>
+        </ul>
+      </div>
+      <div class="side">
+        <img src="../assets/photos/bakery-cups.jpg" alt="Cups of coffee arranged on a round table">
+        <h3>Coffee bar</h3>
+        <ul class="items">
+          <li><b>Drip coffee</b><span class="p">$3.00</span></li>
+          <li><b>Latte</b><span class="p">$5.25</span></li>
+          <li><b>Cold brew</b><span class="p">$4.50</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="visit" id="visit">
+  <img src="../assets/photos/bakery-interior.jpg" alt="The busy dining room of the bakery">
+  <div class="wrap">
+    <div><h2>Come sit a while.</h2><p style="margin-top:12px;max-width:40ch">Big tables, good light, free wifi. Dogs welcome on the patio.</p></div>
+    <div class="hours"><span>Mon to Fri</span><span>6:30 am to 2 pm</span><span>Sat and Sun</span><span>7 am to 3 pm</span></div>
+  </div>
+</div>
+
+<footer><div class="wrap"><span>Oak Hollow Bakery</span><span>Sample menu and prices for this concept.</span></div></footer>
+
+<div class="ribbon"><span>Concept site by Main Door Studio</span><a href="../work.html">Back to portfolio</a></div>
+</body>
+</html>
