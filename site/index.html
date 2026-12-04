@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Main Door Studio</title>
 <meta name="description" content="Main Door Studio designs fast, modern websites for local businesses. Built with AI, finished by hand. Book a free call.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="theme-color" content="#ff5a1f">
+<meta property="og:title" content="Main Door Studio">
+<meta property="og:description" content="Fast, modern websites for local businesses. Built with AI, finished by hand.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Main Door Studio","description":"Website design for local businesses. Built with AI, finished by hand.","areaServed":"Milwaukee, WI","address":{"@type":"PostalAddress","addressLocality":"Milwaukee","addressRegion":"WI","addressCountry":"US"},"priceRange":"$$"}
+</script>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/phosphor.css">
 </head>
@@ -21,8 +30,14 @@
         <li><a href="#pricing">Pricing</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
-      <a class="btn btn-primary" href="#contact">Book a free call</a>
+      <div class="nav-right">
+        <a class="btn btn-primary" href="#contact" data-book>Book a free call</a>
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><i class="ph ph-list"></i></button>
+      </div>
     </nav>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="work.html">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#quote">Get a quote</a>
+    </div>
   </div>
 </header>
 
@@ -33,7 +48,7 @@
         <h1 class="reveal">Your website is your <span>main door.</span></h1>
         <p class="reveal" style="--i:1">Fast, modern websites for local businesses. Built with AI, finished by hand, live in weeks.</p>
         <div class="ctas reveal" style="--i:2">
-          <a class="btn btn-primary" href="#contact">Book a free call <i class="ph ph-arrow-right"></i></a>
+          <a class="btn btn-primary" href="#contact" data-book>Book a free call <i class="ph ph-arrow-right"></i></a>
           <a class="btn btn-secondary" href="#quote">Get a quote</a>
         </div>
       </div>
@@ -111,6 +126,23 @@
     </div>
   </section>
 
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="ba-head reveal">
+        <h2>See the difference.</h2>
+        <p>Drag the slider. Same business, same info, one site customers actually trust.</p>
+      </div>
+      <div class="ba reveal" style="--pos:50%">
+        <img src="assets/shots/halvorsen-before.jpg" alt="An outdated plumbing website with a cluttered layout" loading="lazy">
+        <img class="after" src="assets/shots/halvorsen-desktop.jpg" alt="The redesigned plumbing website with a clear call button" loading="lazy">
+        <span class="tag l">Before</span><span class="tag r">After</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+        <div class="handle"></div>
+      </div>
+      <p class="ba-caption">Concept redesign for Halvorsen Plumbing.</p>
+    </div>
+  </section>
+
   <section class="process" id="process">
     <div class="wrap">
       <h2 class="reveal">From first call to launch in four steps.</h2>
@@ -164,7 +196,7 @@
             <li><i class="ph ph-check"></i>Local search setup</li>
             <li><i class="ph ph-check"></i>30 days of free changes</li>
           </ul>
-          <a class="btn btn-primary" href="#contact">Book a free call</a>
+          <a class="btn btn-primary" href="#contact" data-book>Book a free call</a>
         </div>
         <div class="plan reveal" style="--i:2">
           <div class="name">Care plan</div>
@@ -199,7 +231,7 @@
       <div>
         <h2>Let's open the door.</h2>
         <p class="intro">Book a free 20-minute call, or send a few details and get a quote within one business day.</p>
-        <a class="btn btn-primary" href="#quote">Book a free call <i class="ph ph-calendar-blank"></i></a>
+        <a class="btn btn-primary" href="#quote" data-book>Book a free call <i class="ph ph-calendar-blank"></i></a>
         <div class="call-meta">
           <div><i class="ph ph-clock"></i>20 minutes, by phone or video</div>
           <div><i class="ph ph-hand-heart"></i>No pressure, no sales pitch</div>
@@ -222,12 +254,42 @@
 
 <footer>
   <div class="wrap">
-    <img src="assets/logo-black.png" alt="Main Door Studio">
-    <div class="links"><a href="work.html">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
-    <small>Based in Milwaukee, WI. Building websites everywhere.</small>
+    <div class="foot-grid">
+      <div>
+        <img src="assets/logo-black.png" alt="Main Door Studio">
+        <p>Fast, modern websites for local businesses. Built with AI, finished by hand.</p>
+      </div>
+      <div><h4>Studio</h4><ul><li><a href="work.html">Work</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h4>Get started</h4><ul><li><a href="#contact" data-book>Book a free call</a></li><li><a href="#quote">Get a quote</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    </div>
+    <div class="foot-base"><span>Based in Milwaukee, WI. Building websites everywhere.</span><span>Main Door Studio</span></div>
   </div>
 </footer>
 
+
+<dialog class="booker" id="booker" aria-labelledby="bk-title">
+  <form class="bk bk-form" novalidate>
+    <div class="bk-head">
+      <div><h2 id="bk-title">Book a free call</h2><p>20 minutes, by phone or video. Pick what works for you.</p></div>
+      <button class="bk-close" type="button" aria-label="Close"><i class="ph ph-x"></i></button>
+    </div>
+    <div><h3>Pick a day</h3><div class="days"></div></div>
+    <div><h3>Pick a time (Central)</h3><div class="times"></div></div>
+    <div class="row">
+      <div class="field"><label for="bk-name">Your name</label><input id="bk-name" autocomplete="name"></div>
+      <div class="field"><label for="bk-email">Email</label><input id="bk-email" type="email" autocomplete="email"></div>
+    </div>
+    <p class="hint" role="status"></p>
+    <button class="btn btn-primary" type="submit" style="justify-content:center">Confirm my call <i class="ph ph-arrow-right"></i></button>
+  </form>
+  <div class="bk bk-done" role="status">
+    <i class="ph ph-check-circle"></i>
+    <h2>You're booked.</h2>
+    <p class="bk-when"></p>
+    <p style="margin:8px 0 20px">This is a preview, so no invite was sent yet. Once the site is live, this will connect to your calendar.</p>
+    <button class="btn btn-secondary" type="button" style="justify-content:center">Done</button>
+  </div>
+</dialog>
 <script src="assets/site.js"></script>
 </body>
 </html>
