@@ -100,7 +100,7 @@ section { padding: 120px 0; }
 
 /* Recent work scroller */
 .work-strip .top { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
-.scroller { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 46%); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; scrollbar-width: thin; }
+.scroller { display: grid; grid-auto-flow: column; grid-auto-columns: 46%; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; scrollbar-width: thin; }
 .scroller > a { scroll-snap-align: start; display: block; }
 .shot { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); transition: transform .4s var(--ease); }
 .scroller > a:hover .shot { transform: translateY(-4px); }
@@ -232,7 +232,7 @@ footer small { color: var(--ink-2); font-size: 14px; }
   .plans { grid-template-columns: minmax(0, 1fr); }
   .plan.featured { transform: none; }
   .contact, .cta-band { padding: 40px 24px; }
-  .scroller { grid-auto-columns: minmax(0, 82%); }
+  .scroller { grid-auto-columns: 82%; }
   section { padding: 80px 0; }
   .pair { gap: 72px; }
 }
@@ -320,3 +320,38 @@ dialog.booker { margin: auto; }
 .agenda b { color: var(--panel-ink); font-size: 17px; }
 .agenda span { color: var(--panel-ink-2); font-size: 15px; line-height: 1.5; }
 @media (max-width: 600px) { .agenda { padding: 24px; } }
+
+/* ---------- Responsive hardening ---------- */
+.card-meta { flex-wrap: wrap; row-gap: 4px; }
+.card-meta h3 { overflow-wrap: anywhere; }
+nav .logo { display: flex; align-items: center; min-height: 48px; }
+footer a, .mobile-menu a { min-height: 44px; display: flex; align-items: center; }
+footer .foot-grid ul a { min-height: 32px; }
+@media (max-width: 600px) {
+  .hero h1 { font-size: clamp(38px, 11vw, 52px); }
+  .hero p { font-size: 17px; }
+  .ctas .btn { flex: 1 1 auto; justify-content: center; }
+  h2 { font-size: clamp(28px, 8vw, 40px); }
+  .cell { padding: 24px; }
+  .cell-main .txt { padding: 24px; }
+  .plan { padding: 24px; }
+  .plan .price { font-size: 40px; }
+  summary { font-size: 17px; padding: 20px 0; }
+  .ba { aspect-ratio: 4/3; }
+  .ba .handle::after { width: 40px; height: 40px; }
+  .page-hero { padding: 56px 0 40px; }
+  .feature { padding-bottom: 72px; }
+  .proj-info { gap: 8px; }
+}
+@media (max-width: 360px) {
+  .wrap { padding: 0 14px; }
+  nav .btn { padding: 8px 12px; font-size: 13px; }
+  nav .logo img { height: 34px; }
+}
+/* Tablets in landscape: keep two-column hero but tighter */
+@media (min-width: 961px) and (max-width: 1180px) {
+  .hero { gap: 36px; }
+  nav ul { gap: 20px; }
+}
+@media (max-width: 600px) { .card-meta span { white-space: normal; } }
+@media (min-width: 961px) { .scroller { grid-auto-columns: minmax(0, 1fr); overflow-x: visible; } }

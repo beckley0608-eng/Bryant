@@ -29,7 +29,9 @@ p { line-height: 1.65; color: var(--muted); }
 .btn-dark { background: var(--ink); color: #fff; }
 .btn-line { box-shadow: inset 0 0 0 1px var(--ink); }
 nav { height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); }
-.brand { font-family: "Cormorant Garamond", serif; font-size: 30px; font-weight: 600; }
+.brand { font-family: "Cormorant Garamond", serif; font-size: 30px; font-weight: 600; display: flex; align-items: center; min-height: 48px; white-space: nowrap; }
+@media (max-width: 420px) { .brand { font-size: 25px; } nav .btn { padding: 12px 18px; } }
+@media (max-width: 360px) { .brand { font-size: 21px; } nav .btn { padding: 10px 14px; } }
 .brand em { color: var(--rose); }
 nav ul { display: flex; gap: 30px; list-style: none; font-size: 15px; color: var(--muted); }
 .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 56px 0 96px; }
