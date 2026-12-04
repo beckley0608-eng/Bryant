@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<meta name="theme-color" content="#f3f1ec">
+<meta name="theme-color" content="#dedad3">
 <!-- <link rel="canonical" href="https://the studio's domain/"> once the domain is bought -->
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
@@ -26,10 +26,10 @@
 @font-face { font-family: "Zilla Slab"; font-weight: 500; src: url("assets/fonts/zilla-slab-latin-500-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Rethink Sans"; font-weight: 400 600; src: url("assets/fonts/rethink-sans-latin-wght-normal.woff2") format("woff2"); font-display: swap; }
 :root {
-  --p-bg: #f3f1ec; --p-surface: #e6e5e0; --p-ink: #181715; --p-muted: #62615d;
-  --p-accent: #ff5a1f; --p-accent-ink: #111111; --p-action: #cc420a; --p-action-ink: #ffffff;
-  --p-inv-bg: #181715; --p-inv-surface: #242321; --p-inv-ink: #f3f1ec; --p-inv-muted: #979692;
-  --p-inv-accent: #ff5a1f; --p-inv-accent-ink: #111111; --p-inv-action: #cc420a; --p-inv-action-ink: #ffffff;
+  --p-bg: #dedad3; --p-surface: #d3cec6; --p-ink: #0a0a0a; --p-muted: #55514c;
+  --p-accent: #256f82; --p-accent-ink: #ffffff; --p-action: #256f82; --p-action-ink: #ffffff;
+  --p-inv-bg: #0a0a0a; --p-inv-surface: #151515; --p-inv-ink: #dedad3; --p-inv-muted: #84827e;
+  --p-inv-accent: #256f82; --p-inv-accent-ink: #ffffff; --p-inv-action: #256f82; --p-inv-action-ink: #ffffff;
   --font-display: "Zilla Slab", Georgia, serif;
   --font-text: "Rethink Sans", system-ui, sans-serif;
   --display-weight: 400;
@@ -49,7 +49,7 @@
   .closing .nav__logo img { height: 56px; }
   #process .panel { --p-h: 300px; }
   #work .panel { --p-h: 340px; }
-  .frame__img { object-position: left top; }
+  .frame__img { object-position: center top; }
   #questions .section-head { align-content: start; }
   /* the card rows stack under 1280, so those sections take two screens there */
   /* 1024 to 1279: the three cards stay in one row; 640 to 1023 they stack over two screens, the panels sized to the screen */
@@ -65,7 +65,7 @@
 <body>
 <!-- type: service
      deal: hero split, nav nav-centre, close close-type, footer footer-dark, rhythm surface-pairs, buttons solid, mark wordmark (the client's own logo file replaces it)
-     palette: the client's own colours through start.mjs brand (the logo's orange as the one accent on a warm paper ground); type zilla (Zilla Slab / Rethink Sans)
+     palette putty-black-teal (a putty ground like a drafting board, black ink like the logo, one teal accent that no client site on the page uses; paper-grey-brass skipped: its yellow clashes with the amber of the Oak Hollow hero picture); type zilla (Zilla Slab / Rethink Sans)
      moments: word-highlight in #studio -->
 
 <header class="nav nav--centre">
@@ -98,10 +98,6 @@
       </div>
       <div class="hero__media span-6 start-7">
         <img src="assets/img/hero-oak-hollow.webp" alt="The Oak Hollow Bakery homepage, with its order-ahead button and a croissant photograph" style="--ly-pos: 50% 0%" fetchpriority="high" data-source="client" data-subject="a website the studio designed">
-        <div class="ly-float">
-          <div class="ly-float__row"><span class="ly-live">Bakery</span><span>1 page</span></div>
-          <div class="ly-float__title">Oak Hollow, built to take orders</div>
-        </div>
       </div>
     </div></div>
   </section>
@@ -109,7 +105,7 @@
   <section class="section ground-surface" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="work-h">Sites for bakeries, salons and trades. <span class="muted">Open each one and try it on your phone.</span></h2>
+        <h2 id="work-h">Websites for bakeries, salons and trades. <span class="muted">Open each one and try it on your phone.</span></h2>
       </div>
       <div class="grid">
         <a class="card card--row card--open span-4" href="work/oak-hollow.html">
@@ -198,7 +194,7 @@
         </article>
         <article class="card card--row card--open span-4">
           <span class="step-num">3</span>
-          <h3>Launch day and a short lesson</h3>
+          <h3>Launch day and website training</h3>
           <p>Week four. The site goes live, and we show you how to change text, photos and hours.</p>
           <div class="panel"><img class="frame__img" src="assets/img/laptop-desk-800.webp" alt="A laptop open on a desk beside a notebook" loading="lazy" style="object-position:center" data-source="stand-in" data-subject="a website on a laptop"></div>
         </article>
