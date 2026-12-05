@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,226 +12,473 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<meta name="theme-color" content="#dedad3">
-<!-- <link rel="canonical" href="https://the studio's domain/"> once the domain is bought -->
-<meta name="site-kind" content="other">
-<meta name="page-type" content="service">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
+<meta name="theme-color" content="#111111">
+<link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family: "Zilla Slab"; font-weight: 400; src: url("assets/fonts/zilla-slab-latin-400-normal.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Zilla Slab"; font-weight: 500; src: url("assets/fonts/zilla-slab-latin-500-normal.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Rethink Sans"; font-weight: 400 600; src: url("assets/fonts/rethink-sans-latin-wght-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
 :root {
-  --p-bg: #dedad3; --p-surface: #d3cec6; --p-ink: #0a0a0a; --p-muted: #55514c;
-  --p-accent: #256f82; --p-accent-ink: #ffffff; --p-action: #256f82; --p-action-ink: #ffffff;
-  --p-inv-bg: #0a0a0a; --p-inv-surface: #151515; --p-inv-ink: #dedad3; --p-inv-muted: #84827e;
-  --p-inv-accent: #256f82; --p-inv-accent-ink: #ffffff; --p-inv-action: #256f82; --p-inv-action-ink: #ffffff;
-  --font-display: "Zilla Slab", Georgia, serif;
-  --font-text: "Rethink Sans", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.018em;
-  --display-tracking-xl: -0.024em;
-  --ly-scale: 1.02;
+  --bg: #111111;
+  --surface: #1a1a1a;
+  --surface-2: #232323;
+  --line: rgb(255 255 255 / .08);
+  --line-2: rgb(255 255 255 / .14);
+  --ink: #f5f3ef;
+  --muted: #a3a09a;
+  --accent: #ff5a1f;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --wrap: min(100% - 48px, 1200px);
+  --radius: 20px;
+  color-scheme: dark;
 }
-</style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
-<style>
-  /* the client's logo file: a two-line wordmark, so it needs more height than a one-line name */
-  .nav__logo img { height: 40px; }
-  .closing .nav__logo img { height: 56px; }
-  #process .panel { --p-h: 300px; }
-  #work .panel { --p-h: 340px; }
-  .frame__img { object-position: center top; }
-  #questions .section-head { align-content: start; }
-  /* the card rows stack under 1280, so those sections take two screens there */
-  /* 1024 to 1279: the three cards stay in one row; 640 to 1023 they stack over two screens, the panels sized to the screen */
-  @media (min-width: 1024px) and (max-width: 1279px) { #work .grid > .card, #process .grid > .card { grid-column: span 4; } #work .panel, #process .panel { --p-h: 240px; } }
-  @media (min-width: 640px) and (max-width: 1023px) { #work, #process { --h: 2 } #work .panel { --p-h: 29.5svh; } #process .panel { --p-h: 37svh; } }
-  #work, #process { --hm: 2; }
-  @media (max-width: 1023px) { #prices .frame { aspect-ratio: 2 / 1; } }
-  @media (max-width: 639px) { #prices .frame { aspect-ratio: 21 / 10; } #questions .section-head p { display: none; } }
-  @media (min-width: 1024px) and (max-width: 1279px) { #questions .grid > * { grid-column: 1 / -1; } }
-  @media (max-width: 639px) { #process .panel { --p-h: 310px; } #work .panel { --p-h: 210px; } .nav__logo img { height: 32px; } }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font-family: "Geist", system-ui, sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-weight: 500; letter-spacing: -0.035em; line-height: 1.03; text-wrap: balance; }
+h3 { font-weight: 500; letter-spacing: -0.01em; }
+.wrap { width: var(--wrap); margin-inline: auto; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; z-index: 100; }
+.skip:focus { top: 16px; }
+
+/* buttons: a white pill and a quiet pill; both press in on click */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 500 16px/1 "Geist", sans-serif; white-space: nowrap; border: 0; cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 200ms ease, box-shadow 200ms ease; }
+.btn:active { transform: scale(.97); }
+.btn--light { background: var(--ink); color: #111; }
+.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.btn svg { width: 14px; height: 14px; transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .btn--light:hover { background: #fff; box-shadow: 0 0 0 6px rgb(255 255 255 / .06); }
+  .btn--ghost:hover { background: rgb(255 255 255 / .05); }
+  .btn:hover svg { transform: translateX(3px); }
+}
+
+/* the floating pill nav */
+.nav { position: fixed; inset: 16px 0 auto; z-index: 50; pointer-events: none; }
+.nav__pill { pointer-events: auto; width: min(100% - 24px, 760px); margin-inline: auto; display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 20px; border-radius: 999px;
+  background: rgb(30 30 30 / .82); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: inset 0 0 0 1px var(--line), 0 12px 32px -12px rgb(0 0 0 / .6); }
+.nav__logo { display: flex; align-items: center; min-height: 44px; margin-right: auto; }
+.nav__logo img { height: 34px; width: auto; }
+.nav__links { display: flex; gap: 2px; }
+.nav__links a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; color: var(--muted); font-size: 15px; transition: color 160ms ease, background-color 160ms ease; }
+.nav__links a:hover { color: var(--ink); background: rgb(255 255 255 / .05); }
+.nav .btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
+.nav__toggle { display: none; width: 44px; height: 44px; border-radius: 999px; border: 0; background: rgb(255 255 255 / .06); color: var(--ink); cursor: pointer; place-items: center; }
+.nav__sheet { pointer-events: auto; width: min(100% - 24px, 760px); margin: 8px auto 0; padding: 8px; border-radius: 24px; background: rgb(30 30 30 / .96); box-shadow: inset 0 0 0 1px var(--line); display: grid;
+  transform-origin: top center; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
+.nav__sheet[hidden] { display: none; }
+.nav__sheet a { display: flex; align-items: center; min-height: 52px; padding: 0 16px; border-radius: 16px; font-size: 17px; }
+.nav__sheet a:active { background: rgb(255 255 255 / .06); }
+@media (max-width: 760px) {
+  .nav__links { display: none; }
+  .nav__toggle { display: grid; }
+  .nav__pill { padding-left: 14px; }
+  .nav__logo img { height: 30px; }
+  .nav .btn { padding: 0 14px; }
+}
+@media (max-width: 360px) { .nav .btn { font-size: 14px; padding: 0 12px; } .nav__logo img { height: 26px; } }
+
+/* hero: centred words, then the strip of work */
+.hero { min-height: 100svh; display: flex; flex-direction: column; padding-top: clamp(140px, 22vh, 220px); padding-bottom: 48px; }
+.hero__text { text-align: center; display: grid; justify-items: center; gap: 22px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border-radius: 999px; background: rgb(255 90 31 / .12); color: #ff8a5c; font-size: 14px; font-weight: 500; box-shadow: inset 0 0 0 1px rgb(255 90 31 / .2); }
+.badge b { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: #fff; padding: 3px 10px 3px 8px; border-radius: 999px; font-weight: 500; }
+.badge b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.hero h1 { font-size: clamp(42px, 7.2vw, 92px); max-width: 13ch; }
+.hero__lead { color: var(--muted); font-size: clamp(17px, 1.4vw, 19px); max-width: 44ch; }
+.hero__ctas { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+
+/* the strip: duplicated once so it loops; it pauses on hover, on focus and with the pause button */
+.strip { margin-top: clamp(48px, 8vh, 88px); position: relative; }
+.strip__viewport { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.strip__track { display: flex; gap: 16px; width: max-content; animation: slide 60s linear infinite; }
+.strip:hover .strip__track, .strip:focus-within .strip__track, .strip.is-paused .strip__track { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(calc(-50% - 8px)); } }
+.strip__set { display: flex; gap: 16px; }
+.tcard { width: clamp(220px, 19vw, 280px); flex: none; }
+.tcard__media { position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; background: var(--surface); }
+.tcard__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease-out); }
+a.tcard:hover .tcard__media img { transform: scale(1.03); }
+.chip { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgb(17 17 17 / .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; font-size: 14px; font-weight: 500; }
+.chip i { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 600; color: #fff; }
+.chip svg { width: 14px; height: 14px; color: #fff; opacity: .9; }
+.tcard p { margin-top: 14px; color: #d6d3cd; font-size: 15px; line-height: 1.45; }
+.tcard small { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
+.strip__pause { position: absolute; right: max(24px, calc((100% - 1200px) / 2)); top: -60px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: rgb(255 255 255 / .06); color: var(--muted); font: 500 14px "Geist", sans-serif; cursor: pointer; }
+.strip__pause:hover { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .strip__track { animation: none; }
+  .strip__viewport { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
+  .strip__set[aria-hidden] { display: none; }
+  .strip__pause { display: none; }
+}
+
+/* sections */
+section { padding-block: clamp(88px, 12vw, 160px); }
+.head { display: grid; gap: 16px; margin-bottom: 48px; max-width: 760px; }
+.head h2 { font-size: clamp(34px, 4.6vw, 60px); }
+.head p { color: var(--muted); font-size: 18px; max-width: 52ch; }
+.eyebrow { color: var(--accent); font-size: 14px; font-weight: 500; }
+
+/* the statement: words light up as it crosses the middle of the screen */
+.statement p { font-size: clamp(30px, 4.2vw, 56px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.12; max-width: 22ch; }
+.statement .w { color: rgb(245 243 239 / .28); transition: color 300ms ease; }
+.statement .w.on { color: var(--ink); }
+.statement .w.hl.on { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .statement .w { color: var(--ink); transition: none; } .statement .w.hl { color: var(--accent); } }
+
+/* prices */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.plan { background: var(--surface); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: inset 0 0 0 1px var(--line); }
+.plan--main { background: linear-gradient(180deg, rgb(255 90 31 / .14), rgb(255 90 31 / .02) 60%), var(--surface); box-shadow: inset 0 0 0 1px rgb(255 90 31 / .35); }
+.plan h3 { font-size: 18px; color: var(--muted); }
+.plan .price { font-size: 48px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+.plan .price small { font-size: 16px; color: var(--muted); letter-spacing: 0; font-weight: 400; }
+.plan p { color: #d6d3cd; }
+.plan ul { list-style: none; padding: 16px 0 0; margin: auto 0 0; display: grid; gap: 10px; border-top: 1px solid var(--line); }
+.plan li { display: flex; gap: 10px; align-items: baseline; color: #d6d3cd; }
+.plan li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
+.note { margin-top: 24px; color: var(--muted); }
+
+/* process */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.step { background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; }
+.step img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; }
+.step div { padding: 24px; display: grid; gap: 8px; }
+.step span { color: var(--accent); font-size: 14px; font-weight: 500; }
+.step h3 { font-size: 21px; }
+.step p { color: var(--muted); }
+
+/* questions */
+.faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; }
+.faq__list { display: grid; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding: 16px 0; font-size: 19px; font-weight: 500; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 12px; height: 12px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg) translateY(-4px); transition: transform 200ms var(--ease-out); }
+.faq details[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.faq details p { color: var(--muted); padding-bottom: 20px; max-width: 56ch; }
+
+/* close and footer */
+.close { text-align: center; padding-block: clamp(96px, 14vw, 180px); background: radial-gradient(60% 70% at 50% 100%, rgb(255 90 31 / .16), transparent 70%); }
+.close .wrap { display: grid; justify-items: center; gap: 20px; }
+.close h2 { font-size: clamp(38px, 6vw, 80px); max-width: 14ch; }
+.close p { color: var(--muted); font-size: 18px; max-width: 46ch; }
+footer { border-top: 1px solid var(--line); padding-block: 48px 40px; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
+.foot img { height: 44px; width: auto; }
+.foot p { color: var(--muted); margin-top: 12px; max-width: 32ch; }
+.foot nav { display: flex; gap: 48px; }
+.foot h3 { font-size: 14px; color: var(--muted); font-weight: 500; margin-bottom: 8px; }
+.foot ul { list-style: none; margin: 0; padding: 0; }
+.foot li a { display: flex; align-items: center; min-height: 36px; color: #d6d3cd; }
+.foot li a:hover { color: var(--ink); }
+.legal { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px; }
+.legal a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* tablet and phone */
+@media (max-width: 960px) {
+  .plans, .steps { grid-template-columns: minmax(0, 1fr); }
+  .plans { max-width: 560px; }
+  .steps { max-width: 560px; }
+  .faq { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 600px) {
+  :root { --wrap: min(100% - 40px, 1200px); }
+  .hero { padding-top: 128px; }
+  .hero__ctas { width: 100%; }
+  .hero__ctas .btn { flex: 1 1 100%; }
+  .tcard { width: 72vw; max-width: 280px; }
+  .strip__pause { top: auto; bottom: -56px; right: 20px; }
+  .head { margin-bottom: 32px; }
+  .plan { padding: 24px; }
+  .foot nav { gap: 32px; }
+}
+
+/* the hero enters once on load */
+@media (prefers-reduced-motion: no-preference) {
+  .enter > * { opacity: 0; transform: translateY(12px); animation: enter 700ms var(--ease-out) forwards; }
+  .enter > *:nth-child(2) { animation-delay: 60ms; }
+  .enter > *:nth-child(3) { animation-delay: 120ms; }
+  .enter > *:nth-child(4) { animation-delay: 180ms; }
+  .strip { opacity: 0; animation: fade 900ms 250ms var(--ease-out) forwards; }
+}
+@keyframes enter { to { opacity: 1; transform: none; } }
+@keyframes fade { to { opacity: 1; } }
 </style>
 </head>
 <body>
-<!-- type: service
-     deal: hero split, nav nav-centre, close close-type, footer footer-dark, rhythm surface-pairs, buttons solid, mark wordmark (the client's own logo file replaces it)
-     palette putty-black-teal (a putty ground like a drafting board, black ink like the logo, one teal accent that no client site on the page uses; paper-grey-brass skipped: its yellow clashes with the amber of the Oak Hollow hero picture); type zilla (Zilla Slab / Rethink Sans)
-     moments: word-highlight in #studio -->
+<a class="skip" href="#top">Skip to content</a>
 
-<header class="nav nav--centre">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><img src="assets/logo-black.png" alt="Main Door Studio"></a>
+<header class="nav">
+  <div class="nav__pill">
+    <a class="nav__logo" href="#top" aria-label="Main Door Studio home"><img src="assets/logo-light.png" alt="Main Door Studio"></a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#work">Work</a></div>
-      <div class="nav__item"><a class="nav__link" href="#prices">Prices</a></div>
-      <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
-      <div class="nav__item"><a class="nav__link" href="#process">Process</a></div>
+      <a href="#work">Work</a>
+      <a href="#prices">Prices</a>
+      <a href="#process">Process</a>
+      <a href="#questions">Questions</a>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="https://calendar.app.google/zRW51muyHd9iptGQ9" target="_blank" rel="noopener">Book a free call</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <a class="btn btn--light" href="https://calendar.app.google/zRW51muyHd9iptGQ9" target="_blank" rel="noopener">Book a free call</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h14M2 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
   </div>
+  <nav class="nav__sheet" id="sheet" aria-label="Menu" hidden>
+    <a href="#work">Work</a><a href="#prices">Prices</a><a href="#process">Process</a><a href="#questions">Questions</a>
+  </nav>
 </header>
 
 <main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Free 30-minute calls, by appointment</p>
-        <h1 id="hero-h">Websites for Milwaukee small businesses</h1>
-        <p class="hero__lead">We design and build your site, from the first call to launch day, in three to four weeks. One-page sites start at $500.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://calendar.app.google/zRW51muyHd9iptGQ9" target="_blank" rel="noopener">Book a free call<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#work">See our work</a></div>
-      </div>
-      <div class="hero__media span-6 start-7">
-        <img src="assets/img/hero-oak-hollow.webp" alt="The Oak Hollow Bakery homepage, with its order-ahead button and a croissant photograph" style="--ly-pos: 50% 0%" fetchpriority="high" data-source="client" data-subject="a website the studio designed">
-      </div>
-    </div></div>
-  </section>
-
-  <section class="section ground-surface" id="work" aria-labelledby="work-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="work-h">Websites for bakeries, salons and trades. <span class="muted">Open each one and try it on your phone.</span></h2>
-      </div>
-      <div class="grid">
-        <a class="card card--row card--open span-4" href="work/oak-hollow.html">
-          <h3>Order-ahead site for a bakery</h3>
-          <p>Oak Hollow Bakery: the order button first, today’s hours right under it.</p>
-          <div class="panel"><img class="frame__img" src="assets/img/work-oak-hollow.webp" alt="Oak Hollow Bakery homepage on a laptop screen" loading="lazy" data-source="client" data-subject="a website the studio designed"></div>
-        </a>
-        <a class="card card--row card--open span-4" href="work/lark-lane.html">
-          <h3>Booking site for a hair salon</h3>
-          <p>Lark Lane Salon: a clear price card and a booking button on every screen.</p>
-          <div class="panel"><img class="frame__img" src="assets/img/work-lark-lane.webp" alt="Lark Lane Salon homepage with a portrait of a woman with curly hair" loading="lazy" data-source="client" data-subject="a website the studio designed"></div>
-        </a>
-        <a class="card card--row card--open span-4" href="work/halvorsen.html">
-          <h3>Same-day booking for a plumber</h3>
-          <p>Halvorsen Plumbing: open arrival times picked in two taps.</p>
-          <div class="panel"><img class="frame__img" src="assets/img/work-halvorsen.webp" alt="Halvorsen Plumbing homepage with a blue booking panel of arrival times" loading="lazy" data-source="client" data-subject="a website the studio designed"></div>
-        </a>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero__text enter">
+      <p class="badge"><b>From $500</b>Live in 3 to 4 weeks</p>
+      <h1 id="hero-h">Websites for Milwaukee small businesses</h1>
+      <p class="hero__lead">We design and build your site from the first call to launch day, so customers find you, trust you and get in touch.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--light" href="https://calendar.app.google/zRW51muyHd9iptGQ9" target="_blank" rel="noopener">Book a free call <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--ghost" href="#work">See our work</a>
       </div>
     </div>
-  </section>
 
-  <section class="section statement" id="studio" data-moment="word-highlight" aria-label="How the studio works">
-    <div class="wrap">
-      <p class="t-label">How we work</p>
-      <p class="mo-wh__text">You talk to the same designer from the first call to launch day. The site and the domain are in your name, and if you ever leave, you take <strong>all of it</strong> with you.</p>
-    </div>
-  </section>
-
-  <section class="section" id="prices" aria-labelledby="prices-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5">
-          <div class="section-head">
-            <h2 id="prices-h">Website prices</h2>
-            <p>Every price is fixed on the first call, before any work starts.</p>
+    <div class="strip" id="work" aria-label="Our work">
+      <button class="strip__pause" type="button" aria-pressed="false">Pause</button>
+      <div class="strip__viewport">
+        <div class="strip__track">
+          <div class="strip__set">
+            <a class="tcard" href="work/oak-hollow.html">
+              <div class="tcard__media"><img src="assets/img/card-oak-hollow.webp" alt="Oak Hollow Bakery site on a phone" width="720" height="960"><span class="chip"><i style="background:#1e3a2b">O</i>Oak Hollow</span></div>
+              <p>A bakery site built around one job: get regulars to order ahead of the morning line.</p>
+              <small>Concept site · Order ahead</small>
+            </a>
+            <div class="tcard">
+              <div class="tcard__media"><img src="assets/img/card-bakery-croissant.webp" alt="A butter croissant on a wooden plate" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#e0a43a">B</i>Bakeries</span></div>
+              <p>Your menu, today’s hours and an order button, right where hungry people look first.</p>
+              <small>From $500</small>
+            </div>
+            <a class="tcard" href="work/lark-lane.html">
+              <div class="tcard__media"><img src="assets/img/card-lark-lane.webp" alt="Lark Lane Salon site on a phone" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#a8455a">L</i>Lark Lane</span></div>
+              <p>A salon site with a clear price card and a booking button on every screen.</p>
+              <small>Concept site · Booking</small>
+            </a>
+            <div class="tcard">
+              <div class="tcard__media"><img src="assets/img/card-salon-curls.webp" alt="A woman with long, defined curls" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#7a5cff00;box-shadow:inset 0 0 0 1.5px #fff">S</i>Salons</span></div>
+              <p>Show your stylists, your prices and your open chairs. Clients book from their phone.</p>
+              <small>From $500</small>
+            </div>
+            <a class="tcard" href="work/halvorsen.html">
+              <div class="tcard__media"><img src="assets/img/card-halvorsen.webp" alt="Halvorsen Plumbing site on a phone" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#1f4fe0">H</i>Halvorsen</span></div>
+              <p>A plumbing site where a homeowner with a leak picks a same-day time in two taps.</p>
+              <small>Concept site · Same-day booking</small>
+            </a>
+            <div class="tcard">
+              <div class="tcard__media"><img src="assets/img/card-bakery-cups.webp" alt="Cups of coffee on a round cafe table" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#6b4a2b">C</i>Cafes</span></div>
+              <p>Show the room, the coffee and the hours, and show up when people search nearby.</p>
+              <small>From $500</small>
+            </div>
+            <div class="tcard">
+              <div class="tcard__media"><img src="assets/img/card-hero-shop-owner.webp" alt="A smiling shop owner behind a counter" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#ff5a1f">S</i>Shops</span></div>
+              <p>Your products, your story and a way to reach you, built to work on every phone.</p>
+              <small>From $500</small>
+            </div>
           </div>
-          <ul class="rows">
-            <li><span class="rows__name">One-page site</span><p>Your services, hours, map and a contact form on one page.</p><span class="rows__value">$500</span></li>
-            <li><span class="rows__name">Full site</span><p>Up to six pages, online booking or ordering, and local search setup.</p><span class="rows__value">$1,200</span></li>
-            <li><span class="rows__name">Care plan</span><p>Hosting, backups, monthly updates and fixes within the week.</p><span class="rows__value">$39 a month</span></li>
-          </ul>
-          <p><a class="link" href="#contact">Get your price</a></p>
-        </div>
-        <div class="frame frame--photo span-6 start-7">
-          <img class="frame__img" src="assets/img/phones.webp" alt="Three of the studio’s sites on phone screens: a salon, a bakery and a plumber" loading="lazy" style="object-position:center" data-source="client" data-subject="websites the studio designed, on phones">
+          <div class="strip__set" aria-hidden="true">
+            <a class="tcard" href="work/oak-hollow.html" tabindex="-1">
+              <div class="tcard__media"><img src="assets/img/card-oak-hollow.webp" alt="" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#1e3a2b">O</i>Oak Hollow</span></div>
+              <p>A bakery site built around one job: get regulars to order ahead of the morning line.</p>
+              <small>Concept site · Order ahead</small>
+            </a>
+            <div class="tcard">
+              <div class="tcard__media"><img src="assets/img/card-bakery-croissant.webp" alt="" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#e0a43a">B</i>Bakeries</span></div>
+              <p>Your menu, today’s hours and an order button, right where hungry people look first.</p>
+              <small>From $500</small>
+            </div>
+            <a class="tcard" href="work/lark-lane.html" tabindex="-1">
+              <div class="tcard__media"><img src="assets/img/card-lark-lane.webp" alt="" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#a8455a">L</i>Lark Lane</span></div>
+              <p>A salon site with a clear price card and a booking button on every screen.</p>
+              <small>Concept site · Booking</small>
+            </a>
+            <div class="tcard">
+              <div class="tcard__media"><img src="assets/img/card-salon-curls.webp" alt="" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#7a5cff00;box-shadow:inset 0 0 0 1.5px #fff">S</i>Salons</span></div>
+              <p>Show your stylists, your prices and your open chairs. Clients book from their phone.</p>
+              <small>From $500</small>
+            </div>
+            <a class="tcard" href="work/halvorsen.html" tabindex="-1">
+              <div class="tcard__media"><img src="assets/img/card-halvorsen.webp" alt="" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#1f4fe0">H</i>Halvorsen</span></div>
+              <p>A plumbing site where a homeowner with a leak picks a same-day time in two taps.</p>
+              <small>Concept site · Same-day booking</small>
+            </a>
+            <div class="tcard">
+              <div class="tcard__media"><img src="assets/img/card-bakery-cups.webp" alt="" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#6b4a2b">C</i>Cafes</span></div>
+              <p>Show the room, the coffee and the hours, and show up when people search nearby.</p>
+              <small>From $500</small>
+            </div>
+            <div class="tcard">
+              <div class="tcard__media"><img src="assets/img/card-hero-shop-owner.webp" alt="" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#ff5a1f">S</i>Shops</span></div>
+              <p>Your products, your story and a way to reach you, built to work on every phone.</p>
+              <small>From $500</small>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="questions" aria-labelledby="questions-h">
+  <section class="statement" aria-label="How we work">
     <div class="wrap">
-      <div class="grid">
-        <div class="span-5 section-head">
-          <h2 id="questions-h">Questions owners ask</h2>
-          <p>Short answers to what comes up on most calls.</p>
-        </div>
-        <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>How long does a website take?</h3><p>Three to four weeks for most sites. A one-page site can be ready in about a week.</p></div>
-          <div class="faq__item"><h3>Will my site look like a template?</h3><p>No. Each site is designed around your business, your customers and your brand.</p></div>
-          <div class="faq__item"><h3>Do I own my website?</h3><p>Yes. The domain, the words and the photos are yours to keep.</p></div>
-          <div class="faq__item"><h3>Can I update my website myself?</h3><p>Yes. We show you how to update text, photos and hours, or we do it for you on the care plan.</p></div>
-          <div class="faq__item"><h3>What if I already have a website?</h3><p>We redesign it and keep what works, like your address and the pages Google already knows.</p></div>
-        </div>
-      </div>
+      <p class="eyebrow" style="font-size:14px;letter-spacing:0;margin-bottom:20px">How we work</p>
+      <p data-words>You talk to the same designer from the first call to launch day. The site and the domain are in your name, and if you ever leave, you take <em data-hl>all of it</em> with you.</p>
     </div>
   </section>
 
-  <section class="section" id="process" aria-labelledby="process-h">
+  <section id="prices" aria-labelledby="prices-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="process-h">From first call to launch in 3 steps</h2>
+      <div class="head">
+        <p class="eyebrow">Prices</p>
+        <h2 id="prices-h">Simple, fixed website prices</h2>
+        <p>Every price is set on the first call, before any work starts.</p>
       </div>
-      <div class="grid">
-        <article class="card card--row card--open span-4">
-          <span class="step-num">1</span>
-          <h3>Talk about your business</h3>
-          <p>A free 30-minute call. By the end of week one you have the price, the page list and the look.</p>
-          <div class="panel"><img class="frame__img" src="assets/img/hero-shop-owner-800.webp" alt="A smiling shop owner in a knit hat behind a cafe counter" loading="lazy" style="object-position:center" data-source="stand-in" data-subject="a small business owner"></div>
+      <div class="plans">
+        <article class="plan">
+          <h3>One-page site</h3>
+          <p class="price">$500</p>
+          <p>Everything a customer needs on one fast page.</p>
+          <ul><li>Your services and hours</li><li>Map and contact form</li><li>Built for phones first</li></ul>
         </article>
-        <article class="card card--row card--open span-4">
-          <span class="step-num">2</span>
-          <h3>Your website, built and tested</h3>
-          <p>Weeks two and three. Each page is checked on phones, tablets and laptops.</p>
-          <div class="panel"><img class="frame__img" src="assets/img/code-screen-800.webp" alt="Website code on a computer screen" loading="lazy" style="object-position:center" data-source="stand-in" data-subject="building a website"></div>
+        <article class="plan plan--main">
+          <h3>Full site</h3>
+          <p class="price">$1,200</p>
+          <p>The site most local businesses need.</p>
+          <ul><li>Up to six pages</li><li>Online booking or ordering</li><li>Local search setup</li><li>30 days of free changes</li></ul>
         </article>
-        <article class="card card--row card--open span-4">
-          <span class="step-num">3</span>
-          <h3>Launch day and website training</h3>
-          <p>Week four. The site goes live, and we show you how to change text, photos and hours.</p>
-          <div class="panel"><img class="frame__img" src="assets/img/laptop-desk-800.webp" alt="A laptop open on a desk beside a notebook" loading="lazy" style="object-position:center" data-source="stand-in" data-subject="a website on a laptop"></div>
+        <article class="plan">
+          <h3>Care plan</h3>
+          <p class="price">$39<small> a month</small></p>
+          <p>We keep it fast, safe and up to date.</p>
+          <ul><li>Hosting and backups</li><li>Monthly content updates</li><li>Fixes within the week</li></ul>
         </article>
       </div>
     </div>
   </section>
 
+  <section id="process" aria-labelledby="process-h">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Process</p>
+        <h2 id="process-h">From first call to launch in four weeks</h2>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <img src="assets/img/hero-shop-owner-800.webp" alt="A smiling shop owner behind a cafe counter" loading="lazy" width="800" height="600">
+          <div><span>Week 1</span><h3>Talk about your business</h3><p>A free 30-minute call. You get the price, the page list and the look.</p></div>
+        </article>
+        <article class="step">
+          <img src="assets/img/code-screen-800.webp" alt="Website code on a computer screen" loading="lazy" width="800" height="600">
+          <div><span>Weeks 2 and 3</span><h3>Your site, built and tested</h3><p>Every page checked on phones, tablets and laptops.</p></div>
+        </article>
+        <article class="step">
+          <img src="assets/img/laptop-desk-800.webp" alt="A laptop open on a desk" loading="lazy" width="800" height="600">
+          <div><span>Week 4</span><h3>Launch day and training</h3><p>Your site goes live, and we show you how to change text, photos and hours.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions" aria-labelledby="questions-h">
+    <div class="wrap faq">
+      <div class="head">
+        <p class="eyebrow">Questions</p>
+        <h2 id="questions-h">Questions owners ask</h2>
+        <p>Short answers to what comes up on most calls.</p>
+      </div>
+      <div class="faq__list">
+        <details open><summary>How long does a website take?</summary><p>Three to four weeks for most sites. A one-page site can be ready in about a week.</p></details>
+        <details><summary>Will my site look like a template?</summary><p>No. Each site is designed around your business, your customers and your brand.</p></details>
+        <details><summary>Do I own my website?</summary><p>Yes. The domain, the words and the photos are yours to keep.</p></details>
+        <details><summary>Can I update my website myself?</summary><p>Yes. We show you how to update text, photos and hours, or we do it for you on the care plan.</p></details>
+        <details><summary>What if I already have a website?</summary><p>We redesign it and keep what works, like your address and the pages Google already knows.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="contact" aria-labelledby="close-h">
+    <div class="wrap">
+      <p class="badge"><b>Free</b>30-minute call</p>
+      <h2 id="close-h">Let’s build your main door</h2>
+      <p>Pick a time on our calendar. You leave the call with a fixed price for your site.</p>
+      <a class="btn btn--light" href="https://calendar.app.google/zRW51muyHd9iptGQ9" target="_blank" rel="noopener">Book a free call <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
 </main>
 
-<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+<footer>
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Book a free 30-minute call</h2>
-        <p>Pick a time on our calendar. You leave the call with a fixed price for your site.</p>
+    <div class="foot">
+      <div>
+        <a href="#top" aria-label="Main Door Studio home"><img src="assets/logo-light.png" alt="Main Door Studio"></a>
+        <p>Website design for small businesses. Based in Milwaukee, building everywhere.</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://calendar.app.google/zRW51muyHd9iptGQ9" target="_blank" rel="noopener">Book a free call<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <nav aria-label="Footer">
+        <div><h3>Studio</h3><ul><li><a href="#work">Work</a></li><li><a href="#process">Process</a></li></ul></div>
+        <div><h3>Help</h3><ul><li><a href="#prices">Prices</a></li><li><a href="#questions">Questions</a></li></ul></div>
+      </nav>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><img src="assets/logo-light.png" alt="Main Door Studio"></a>
-          <p class="footer__lede">Website design for small businesses, based in Milwaukee.</p>
-        </div>
-        <div class="span-2 start-9 footer__col"><h3>Studio</h3><ul><li><a href="#work">Work</a></li><li><a href="#studio">How we work</a></li><li><a href="#process">Process</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#prices">Prices</a></li><li><a href="#questions">Questions</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Main Door Studio</span>
-        <a class="credits" href="credits.html">Photographs via Start Bootstrap</a>
-      </div>
-    </div>
+    <div class="legal"><span>&copy; 2026 Main Door Studio</span><a href="credits.html">Photographs via Start Bootstrap</a></div>
   </div>
 </footer>
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
+<script>
+{
+  // phone menu
+  const t = document.querySelector('.nav__toggle'), sheet = document.getElementById('sheet');
+  const setMenu = (open) => { t.setAttribute('aria-expanded', String(open)); sheet.hidden = !open; };
+  t.addEventListener('click', () => setMenu(sheet.hidden));
+  sheet.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+  // strip pause button
+  const strip = document.querySelector('.strip'), pause = document.querySelector('.strip__pause');
+  pause.addEventListener('click', () => {
+    const p = strip.classList.toggle('is-paused');
+    pause.setAttribute('aria-pressed', String(p)); pause.textContent = p ? 'Play' : 'Pause';
+  });
+
+  // statement: split into words, light each one as it passes the middle of the screen
+  const el = document.querySelector('[data-words]');
+  const hl = el.querySelector('[data-hl]');
+  const parts = [];
+  for (const node of [...el.childNodes]) {
+    const isHl = node === hl;
+    const text = node.textContent;
+    const frag = document.createDocumentFragment();
+    text.split(/(\s+)/).forEach((tok) => {
+      if (!tok) return;
+      if (/^\s+$/.test(tok)) { frag.append(tok); return; }
+      const s = document.createElement('span'); s.className = 'w' + (isHl ? ' hl' : ''); s.textContent = tok; frag.append(s); parts.push(s);
+    });
+    node.replaceWith(frag);
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect(), mid = innerHeight * 0.6;
+      const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+      const n = Math.round(p * parts.length);
+      parts.forEach((s, i) => s.classList.toggle('on', i < n));
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    addEventListener('resize', update); update();
+  } else parts.forEach((s) => s.classList.add('on'));
+}
+</script>
 </body>
 </html>
