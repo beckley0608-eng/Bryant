@@ -77,6 +77,22 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
   section { padding: 72px 0; }
   .ribbon span { display: none; }
 }
+/* own look: blush and wine, oval portrait first */
+:root { --bg: #f6e3df; --ink: #4a1626; --muted: #7a4a55; --rose: #c2475f; --line: #e5bfb8; --card: #fbefec; }
+.btn-dark { background: #4a1626; }
+.btn { border-radius: 999px; }
+nav { border-bottom-color: #e5bfb8; }
+.hero { grid-template-columns: 1.05fr 1fr; }
+.portrait { order: -1; }
+.portrait img { border-radius: 50% / 42%; }
+.portrait::before { display: none; }
+.hero h1 em { color: #c2475f; }
+.team { background: #4a1626; }
+.person img { border-radius: 999px; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 24px; gap: 32px; }
+  .portrait img { max-height: 440px; aspect-ratio: 5/6; }
+}
 </style>
 </head>
 <body>
