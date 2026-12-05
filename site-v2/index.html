@@ -137,7 +137,7 @@ section { padding-block: clamp(88px, 12vw, 160px); }
 .head { display: grid; gap: 16px; margin-bottom: 48px; max-width: 760px; }
 .head h2 { font-size: clamp(34px, 4.6vw, 60px); }
 .head p { color: var(--muted); font-size: 18px; max-width: 52ch; }
-.eyebrow { color: var(--accent); font-size: 14px; font-weight: 500; }
+.eyebrow, .head .eyebrow { color: var(--accent); font-size: 14px; font-weight: 500; }
 
 /* the statement: words light up as it crosses the middle of the screen */
 .statement p { font-size: clamp(30px, 4.2vw, 56px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.12; max-width: 22ch; }
@@ -145,6 +145,15 @@ section { padding-block: clamp(88px, 12vw, 160px); }
 .statement .w.on { color: var(--ink); }
 .statement .w.hl.on { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .statement .w { color: var(--ink); transition: none; } .statement .w.hl { color: var(--accent); } }
+
+/* photo mosaic */
+.mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(180px, 20vw, 280px); gap: 16px; }
+.mosaic figure { margin: 0; position: relative; border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.mosaic .m-big { grid-column: span 2; grid-row: span 2; }
+.mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); }
+.mosaic figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 999px; background: rgb(17 17 17 / .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 14px; font-weight: 500; }
+@media (hover: hover) and (pointer: fine) { .mosaic figure:hover img { transform: scale(1.04); } }
+@media (max-width: 760px) { .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 42vw; gap: 10px; } }
 
 /* prices */
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -288,8 +297,13 @@ html.lenis { scroll-behavior: auto; }
       <div class="strip__viewport">
         <div class="strip__track">
           <div class="strip__set">
+            <a class="tcard" href="index.html#top">
+              <div class="tcard__media"><img src="assets/img/card-main-door.webp" alt="Main Door Studio website on a phone" width="720" height="960"><span class="chip"><i style="background:#ff5a1f">M</i>Main Door Studio</span></div>
+              <p>Our own studio site: a dark, fast page built around one button to book a free call.</p>
+              <small>Our website · Booking</small>
+            </a>
             <a class="tcard" href="work/oak-hollow.html">
-              <div class="tcard__media"><img src="assets/img/card-oak-hollow.webp" alt="Oak Hollow Bakery site on a phone" width="720" height="960"><span class="chip"><i style="background:#1e3a2b">O</i>Oak Hollow</span></div>
+              <div class="tcard__media"><img src="assets/img/card-oak-hollow.webp" alt="Oak Hollow Bakery site on a phone" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#1e3a2b">O</i>Oak Hollow</span></div>
               <p>A bakery site built around one job: get regulars to order ahead of the morning line.</p>
               <small>Concept site · Order ahead</small>
             </a>
@@ -323,8 +337,28 @@ html.lenis { scroll-behavior: auto; }
               <p>Your products, your story and a way to reach you, built to work on every phone.</p>
               <small>From $500</small>
             </div>
+            <div class="tcard">
+              <div class="tcard__media"><img src="assets/img/card-florist.webp" alt="A florist trimming stems with red scissors" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#3f7d4a">F</i>Florists</span></div>
+              <p>Show this week’s flowers and take orders for pickup or delivery.</p>
+              <small>From $500</small>
+            </div>
+            <div class="tcard">
+              <div class="tcard__media"><img src="assets/img/card-smith.webp" alt="A smith hammering a glowing bar on an anvil" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#8a5a2b">W</i>Workshops</span></div>
+              <p>Show what you make and how it’s made, and take custom orders.</p>
+              <small>From $500</small>
+            </div>
+            <div class="tcard">
+              <div class="tcard__media"><img src="assets/img/card-bikes.webp" alt="A bike bell on a handlebar among parked bikes" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#2b6f8a">B</i>Bike shops</span></div>
+              <p>Repair prices, opening hours and a way to book a service slot.</p>
+              <small>From $500</small>
+            </div>
           </div>
           <div class="strip__set" aria-hidden="true">
+            <a class="tcard" href="index.html#top" tabindex="-1">
+              <div class="tcard__media"><img src="assets/img/card-main-door.webp" alt="" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#ff5a1f">M</i>Main Door Studio</span></div>
+              <p>Our own studio site: a dark, fast page built around one button to book a free call.</p>
+              <small>Our website · Booking</small>
+            </a>
             <a class="tcard" href="work/oak-hollow.html" tabindex="-1">
               <div class="tcard__media"><img src="assets/img/card-oak-hollow.webp" alt="" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#1e3a2b">O</i>Oak Hollow</span></div>
               <p>A bakery site built around one job: get regulars to order ahead of the morning line.</p>
@@ -360,6 +394,21 @@ html.lenis { scroll-behavior: auto; }
               <p>Your products, your story and a way to reach you, built to work on every phone.</p>
               <small>From $500</small>
             </div>
+            <div class="tcard">
+              <div class="tcard__media"><img src="assets/img/card-florist.webp" alt="" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#3f7d4a">F</i>Florists</span></div>
+              <p>Show this week’s flowers and take orders for pickup or delivery.</p>
+              <small>From $500</small>
+            </div>
+            <div class="tcard">
+              <div class="tcard__media"><img src="assets/img/card-smith.webp" alt="" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#8a5a2b">W</i>Workshops</span></div>
+              <p>Show what you make and how it’s made, and take custom orders.</p>
+              <small>From $500</small>
+            </div>
+            <div class="tcard">
+              <div class="tcard__media"><img src="assets/img/card-bikes.webp" alt="" width="720" height="960" loading="lazy"><span class="chip"><i style="background:#2b6f8a">B</i>Bike shops</span></div>
+              <p>Repair prices, opening hours and a way to book a service slot.</p>
+              <small>From $500</small>
+            </div>
           </div>
         </div>
       </div>
@@ -370,6 +419,23 @@ html.lenis { scroll-behavior: auto; }
     <div class="wrap">
       <p class="eyebrow" style="font-size:14px;letter-spacing:0;margin-bottom:20px" data-reveal>How we work</p>
       <p data-words>You talk to the same designer from the first call to launch day. The site and the domain are in your name, and if you ever leave, you take <em data-hl>all of it</em> with you.</p>
+    </div>
+  </section>
+
+  <section class="gallery" aria-labelledby="gallery-h">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Who we build for</p>
+        <h2 id="gallery-h">Sites for places people walk into</h2>
+        <p>Bakeries, cafes, florists, salons and workshops. If customers come through your door, your website should make them want to.</p>
+      </div>
+      <div class="mosaic">
+        <figure class="m-big" data-reveal><img src="assets/img/gal-oven.webp" alt="Round seeded loaves in an open stone bread oven" width="1200" height="1200" loading="lazy"><figcaption>Bakeries</figcaption></figure>
+        <figure data-reveal style="--d:60ms"><img src="assets/img/gal-espresso.webp" alt="Espresso pouring into a small white cup" width="800" height="800" loading="lazy"><figcaption>Cafes</figcaption></figure>
+        <figure data-reveal style="--d:120ms"><img src="assets/img/gal-florist.webp" alt="A florist trimming stem ends with yellow snips" width="800" height="800" loading="lazy"><figcaption>Florists</figcaption></figure>
+        <figure data-reveal style="--d:180ms"><img src="assets/img/gal-bookbinder.webp" alt="A bookbinder gilding the spine of a leather book" width="800" height="800" loading="lazy"><figcaption>Makers</figcaption></figure>
+        <figure data-reveal style="--d:240ms"><img src="assets/img/gal-baskets.webp" alt="Bread dough rising in straw proving baskets" width="800" height="800" loading="lazy"><figcaption>Kitchens</figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -465,7 +531,7 @@ html.lenis { scroll-behavior: auto; }
         <div><h3>Help</h3><ul><li><a href="#prices">Prices</a></li><li><a href="#questions">Questions</a></li></ul></div>
       </nav>
     </div>
-    <div class="legal"><span>&copy; 2026 Main Door Studio</span><a href="credits.html">Photographs via Start Bootstrap</a></div>
+    <div class="legal"><span>&copy; 2026 Main Door Studio</span><a href="credits.html">Photo credits</a></div>
   </div>
 </footer>
 
