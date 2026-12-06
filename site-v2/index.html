@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Main Door Studio: websites for small businesses</title>
-<meta name="description" content="A Milwaukee-based studio that designs and builds sites for shops, salons and trades. One-page sites from $500, live in three to four weeks.">
+<meta name="description" content="A Milwaukee-based studio that designs and builds sites for any small business, from clothing brands and car detailing to real estate, restaurants and salons. One-page sites from $500, live in three to four weeks.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Main Door Studio: websites for small businesses">
-<meta property="og:description" content="Custom sites for shops, salons and trades. One-page sites from $500.">
+<meta property="og:description" content="Custom sites for any small business. One-page sites from $500.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta name="theme-color" content="#111111">
 <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/phosphor.css">
 <style>
 @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
@@ -154,6 +155,13 @@ section { padding-block: clamp(88px, 12vw, 160px); }
 .mosaic figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 999px; background: rgb(17 17 17 / .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 14px; font-weight: 500; }
 @media (hover: hover) and (pointer: fine) { .mosaic figure:hover img { transform: scale(1.04); } }
 @media (max-width: 760px) { .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 42vw; gap: 10px; } }
+
+/* business types */
+.biz { list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.biz li { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px 0 14px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 16px; font-weight: 500; }
+.biz i { font-size: 20px; color: var(--accent); }
+.biz .biz__more { background: rgb(255 90 31 / .12); box-shadow: inset 0 0 0 1px rgb(255 90 31 / .35); color: #ffb08f; }
+@media (max-width: 600px) { .biz { gap: 8px; } .biz li { font-size: 14px; min-height: 38px; padding: 0 12px 0 10px; gap: 7px; } .biz i { font-size: 17px; } }
 
 /* prices */
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -339,15 +347,29 @@ html.lenis { scroll-behavior: auto; }
     <div class="wrap">
       <div class="head" data-reveal>
         <p class="eyebrow">Who we build for</p>
-        <h2 id="gallery-h">Sites for places people walk into</h2>
-        <p>Cafes, bakeries, florists, grocers, salons and workshops. If customers come through your door, your website should make them want to.</p>
+        <h2 id="gallery-h">A website for any kind of business</h2>
+        <p>Clothing brands, car detailing, real estate, restaurants, salons and more. If you have customers, we build the site that brings in more of them.</p>
       </div>
+      <ul class="biz" data-reveal>
+        <li><i class="ph ph-t-shirt" aria-hidden="true"></i>Clothing brands</li>
+        <li><i class="ph ph-car" aria-hidden="true"></i>Car detailing</li>
+        <li><i class="ph ph-house-line" aria-hidden="true"></i>Real estate</li>
+        <li><i class="ph ph-fork-knife" aria-hidden="true"></i>Restaurants and cafes</li>
+        <li><i class="ph ph-scissors" aria-hidden="true"></i>Salons and barbers</li>
+        <li><i class="ph ph-hammer" aria-hidden="true"></i>Contractors and trades</li>
+        <li><i class="ph ph-broom" aria-hidden="true"></i>Cleaning services</li>
+        <li><i class="ph ph-barbell" aria-hidden="true"></i>Fitness and coaching</li>
+        <li><i class="ph ph-camera" aria-hidden="true"></i>Photographers</li>
+        <li><i class="ph ph-truck" aria-hidden="true"></i>Hauling and moving</li>
+        <li><i class="ph ph-storefront" aria-hidden="true"></i>Shops and retail</li>
+        <li class="biz__more"><i class="ph ph-plus" aria-hidden="true"></i>Any other business</li>
+      </ul>
       <div class="mosaic">
-        <figure class="m-big" data-reveal><img src="assets/img/gal-latte.webp" alt="Milk poured into a cup of latte art held in one hand" width="1200" height="1200" loading="lazy"><figcaption>Cafes</figcaption></figure>
+        <figure class="m-big" data-reveal><img src="assets/img/gal-latte.webp" alt="Milk poured into a cup of latte art held in one hand" width="1200" height="1200" loading="lazy"><figcaption>Restaurants and cafes</figcaption></figure>
         <figure data-reveal style="--d:60ms"><img src="assets/img/gal-croissant.webp" alt="A cappuccino and a croissant on a wooden table" width="800" height="800" loading="lazy"><figcaption>Bakeries</figcaption></figure>
         <figure data-reveal style="--d:120ms"><img src="assets/img/gal-protea.webp" alt="Copper and green flower buds in a black bucket" width="800" height="800" loading="lazy"><figcaption>Florists</figcaption></figure>
-        <figure data-reveal style="--d:180ms"><img src="assets/img/gal-grocer.webp" alt="A woven basket of fresh vegetables" width="800" height="800" loading="lazy"><figcaption>Grocers</figcaption></figure>
-        <figure data-reveal style="--d:240ms"><img src="assets/img/gal-loaves.webp" alt="Seeded rye loaves on the floor of a stone bread oven" width="800" height="800" loading="lazy"><figcaption>Kitchens</figcaption></figure>
+        <figure data-reveal style="--d:180ms"><img src="assets/img/gal-grocer.webp" alt="A woven basket of fresh vegetables" width="800" height="800" loading="lazy"><figcaption>Shops and retail</figcaption></figure>
+        <figure data-reveal style="--d:240ms"><img src="assets/img/gal-loaves.webp" alt="Seeded rye loaves on the floor of a stone bread oven" width="800" height="800" loading="lazy"><figcaption>Food and catering</figcaption></figure>
       </div>
     </div>
   </section>
