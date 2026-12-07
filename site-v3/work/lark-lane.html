@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lark Lane Salon</title>
+<link rel="stylesheet" href="../assets/phosphor.css">
+<style>
+/*
+  VOICE: calm, polished, quietly luxurious
+  IDEA: a printed salon service card
+  PICTURE: large portrait photography of finished hair
+  COLOUR and TYPE: cool stone white, near-black, deep rose; Cormorant Garamond + Geist
+  LAYOUT: tall portrait hero, two-column price card, stylist pair, booking band
+*/
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; src: url("../assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-style: italic; src: url("../assets/fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; src: url("../assets/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: light; --bg: #f3f3f1; --ink: #141414; --muted: #5b5b58; --rose: #a8455a; --line: #d6d5d0; --card: #fbfbfa; }
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+body { font-family: "Geist", system-ui, sans-serif; font-weight: 400; background: var(--bg); color: var(--ink); overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; line-height: 1; letter-spacing: -0.01em; }
+p { line-height: 1.65; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; min-height: 48px; border-radius: 2px; font-weight: 500; font-size: 15px; letter-spacing: .02em; white-space: nowrap; }
+.btn-dark { background: var(--ink); color: #fff; }
+.btn-line { box-shadow: inset 0 0 0 1px var(--ink); }
+nav { height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); }
+.brand { font-family: "Cormorant Garamond", serif; font-size: 30px; font-weight: 600; display: flex; align-items: center; min-height: 48px; white-space: nowrap; }
+@media (max-width: 420px) { .brand { font-size: 25px; } nav .btn { padding: 12px 18px; } }
+@media (max-width: 360px) { .brand { font-size: 21px; } nav .btn { padding: 10px 14px; } }
+.brand em { color: var(--rose); }
+nav ul { display: flex; gap: 30px; list-style: none; font-size: 15px; color: var(--muted); }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 56px 0 96px; }
+.hero h1 { font-size: clamp(56px, 7.4vw, 104px); margin-bottom: 26px; }
+.hero h1 em { color: var(--rose); }
+.hero p { font-size: 18px; max-width: 36ch; margin-bottom: 34px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.portrait { position: relative; }
+.portrait img { width: 100%; aspect-ratio: 4/5; object-fit: cover; max-height: 660px; }
+.portrait::before { content: ""; position: absolute; inset: 22px -22px -22px 22px; border: 1px solid var(--rose); z-index: -1; }
+section { padding: 110px 0; }
+.services { display: grid; grid-template-columns: 1fr 1.6fr; gap: 72px; }
+.services h2 { font-size: clamp(44px, 5vw, 68px); }
+.services > div > p { margin-top: 18px; max-width: 34ch; }
+.card { background: var(--card); border: 1px solid var(--line); padding: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.card h3 { font-size: 30px; color: var(--rose); margin-bottom: 14px; }
+.card ul { list-style: none; display: grid; gap: 12px; }
+.card li { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px dotted var(--line); padding-bottom: 10px; }
+.card li span:last-child { white-space: nowrap; font-weight: 500; }
+.team { background: var(--ink); color: #fff; }
+.team h2 { font-size: clamp(44px, 5vw, 68px); margin-bottom: 48px; }
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.person { display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: center; }
+.person img { width: 180px; height: 220px; object-fit: cover; }
+.person h3 { font-size: 34px; margin-bottom: 6px; }
+.person p { color: #b9b9b4; }
+.person .role { color: #e7a9b6; font-size: 14px; margin-bottom: 10px; display: block; }
+.book { text-align: center; }
+.book h2 { font-size: clamp(48px, 6vw, 84px); margin-bottom: 18px; }
+.book p { margin: 0 auto 32px; max-width: 44ch; }
+.book .ctas { justify-content: center; }
+footer { border-top: 1px solid var(--line); padding: 36px 0 110px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: 15px; }
+.ribbon { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 30; background: #111; color: #fafaf9; border-radius: 999px; padding: 10px 10px 10px 20px; display: flex; gap: 14px; align-items: center; font: 500 14px "Geist", sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,.3); white-space: nowrap; }
+.ribbon a { background: #ff5a1f; color: #111; padding: 8px 14px; border-radius: 999px; font-weight: 600; }
+@media (max-width: 900px) {
+  nav ul { display: none; }
+  .hero, .services, .card, .people { grid-template-columns: minmax(0, 1fr); }
+  .portrait::before { inset: 14px -10px -14px 14px; }
+  .card { padding: 28px; }
+  .person { grid-template-columns: 120px 1fr; }
+  .person img { width: 120px; height: 150px; }
+  section { padding: 72px 0; }
+  .ribbon span { display: none; }
+}
+/* own look: blush and wine, oval portrait first */
+:root { --bg: #f6e3df; --ink: #4a1626; --muted: #7a4a55; --rose: #c2475f; --line: #e5bfb8; --card: #fbefec; }
+.btn-dark { background: #4a1626; }
+.btn { border-radius: 999px; }
+nav { border-bottom-color: #e5bfb8; }
+.hero { grid-template-columns: 1.05fr 1fr; }
+.portrait { order: -1; }
+.portrait img { border-radius: 50% / 42%; }
+.portrait::before { display: none; }
+.hero h1 em { color: #c2475f; }
+.team { background: #4a1626; }
+.person img { border-radius: 999px; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 24px; gap: 32px; }
+  .portrait img { max-height: 440px; aspect-ratio: 5/6; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#">Lark Lane <em>Salon</em></a>
+    <ul><li><a href="#services">Services</a></li><li><a href="#team">Stylists</a></li><li><a href="#book">Visit</a></li></ul>
+    <a class="btn btn-dark" href="#book">Book now</a>
+  </nav>
+  <div class="hero">
+    <div>
+      <h1>Hair that feels like <em>you,</em> only better.</h1>
+      <p>Cuts, color, and curl care in a calm studio. Book online in under a minute.</p>
+      <div class="ctas"><a class="btn btn-dark" href="#book">Book now <i class="ph ph-arrow-right"></i></a><a class="btn btn-line" href="#services">View services</a></div>
+    </div>
+    <div class="portrait"><img src="../assets/photos/salon-curls.jpg" alt="A woman with long, defined curls"></div>
+  </div>
+</div>
+
+<section id="services" style="padding-top:24px">
+  <div class="wrap services">
+    <div><h2>Services and prices</h2><p>Every visit starts with a short consult, so you leave with exactly what you asked for.</p></div>
+    <div class="card">
+      <div>
+        <h3>Cut and style</h3>
+        <ul>
+          <li><span>Signature cut</span><span>$65</span></li>
+          <li><span>Curl cut</span><span>$85</span></li>
+          <li><span>Blowout</span><span>$45</span></li>
+          <li><span>Kids cut</span><span>$30</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Color</h3>
+        <ul>
+          <li><span>Single process</span><span>$95</span></li>
+          <li><span>Balayage</span><span>from $180</span></li>
+          <li><span>Gloss</span><span>$55</span></li>
+          <li><span>Deep treatment</span><span>$35</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="wrap">
+    <h2>Meet the stylists</h2>
+    <div class="people">
+      <div class="person"><img src="../assets/photos/salon-curls.jpg" alt="Portrait of Imani"><div><span class="role">Owner, curl specialist</span><h3>Imani</h3><p>Ten years shaping curls of every type. Ask about the curl cut.</p></div></div>
+      <div class="person"><img src="../assets/photos/salon-smile.jpg" alt="Portrait of Renata"><div><span class="role">Color lead</span><h3>Renata</h3><p>Soft, lived-in color that grows out beautifully.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <h2>Your chair is waiting.</h2>
+    <p>Open Tuesday to Saturday, 9 am to 7 pm. Third Ward, Milwaukee. (414) 555-0177</p>
+    <div class="ctas"><a class="btn btn-dark" href="#book">Book now</a></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Lark Lane Salon</span><span>Sample services and prices for this concept.</span></div></footer>
+
+<div class="ribbon"><span>Concept site by Main Door Studio</span><a href="../index.html#work">Back to our work</a></div>
+</body>
+</html>

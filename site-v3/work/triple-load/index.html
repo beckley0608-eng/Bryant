@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triple Load Hauling</title>
+<meta name="description" content="Junk removal in Milwaukee and all surrounding areas. Household junk, furniture, appliances, construction debris, garage and basement cleanouts. Free look, final price.">
+<meta property="og:title" content="Triple Load Hauling: junk removal in the Milwaukee area">
+<meta property="og:description" content="Haul. Remove. Relax. We never charge to come look, and the price is final once we see the job.">
+<meta name="theme-color" content="#09060d">
+
+<style>
+@font-face { font-family: "Barlow"; font-weight: 400; src: url("fonts/barlow-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url("fonts/barlow-latin-500-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url("fonts/barlow-latin-600-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Saira Condensed"; font-weight: 700; src: url("fonts/saira-condensed-latin-700-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Saira Condensed"; font-weight: 800; src: url("fonts/saira-condensed-latin-800-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Saira Condensed"; font-weight: 900; src: url("fonts/saira-condensed-latin-900-normal.woff2") format("woff2"); font-display: swap; }
+/* VOICE: loud, local and straight; a flyer you can tap. Short lines, the phone number everywhere.
+   IDEA: the truck bed. The page is a load sheet: pick what goes, show how full the trailer gets, book it.
+   PICTURE: a drawn night scene, his pickup towing a trailer piled with junk past a purple-lit skyline; a drawn trailer that fills as you choose a load size.
+   COLOUR and TYPE: night black, chrome white, electric purple. Saira Condensed heavy italic for shouting, Barlow for reading.
+   LAYOUT: info strip, nav, full-bleed hero with the quote builder overlapping it, service row, two big promises, checklist band, questions grid, giant phone footer. */
+:root {
+  --bg: #09060d; --panel: #141019; --panel-2: #1d1724; --line: rgb(255 255 255 / .09); --line-2: rgb(255 255 255 / .16);
+  --ink: #f6f4f9; --muted: #aaa3b5; --p: #a24dff; --p2: #c88cff; --p-deep: #5b1fa6;
+  --wrap: min(100% - 40px, 1240px);
+  --chrome: linear-gradient(180deg, #ffffff 0%, #e9e6ee 38%, #9c97a6 52%, #f4f2f7 70%, #cfcad8 100%);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 "Barlow", system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+.wrap { width: var(--wrap); margin-inline: auto; }
+.disp { font-family: "Saira Condensed", "Arial Narrow", sans-serif; font-style: italic; font-weight: 900; line-height: .92; letter-spacing: -0.01em; text-transform: uppercase; }
+.chrome { background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .12em; margin-right: -.12em; filter: drop-shadow(0 2px 0 rgb(0 0 0 / .6)); }
+.purp { color: var(--p2); }
+:focus-visible { outline: 2px solid var(--p2); outline-offset: 3px; border-radius: 6px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border: 0; cursor: pointer; font: italic 800 19px/1 "Saira Condensed", sans-serif; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); transition: transform 150ms ease, filter 200ms ease, background-color 200ms; }
+.btn:active { transform: scale(.97); }
+.btn--p { background: var(--p); color: #fff; }
+.btn--w { background: var(--ink); color: #120b19; }
+.btn--o { background: var(--panel-2); color: var(--ink); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+@media (hover: hover) { .btn:hover { filter: brightness(1.12); } }
+
+/* top strip + nav */
+.strip { background: var(--p); color: #fff; font: italic 700 15px/1 "Saira Condensed", sans-serif; text-transform: uppercase; letter-spacing: .06em; }
+.strip .wrap { display: flex; justify-content: space-between; gap: 16px; padding-block: 9px; flex-wrap: wrap; }
+.nav { position: sticky; top: 0; z-index: 40; background: rgb(9 6 13 / .88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 24px; min-height: 68px; }
+.logo { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+.logo__mark { font-size: 30px; padding: 2px 10px 0 6px; }
+.logo__mark span { color: var(--p2); -webkit-text-fill-color: var(--p2); }
+.logo__name { display: grid; line-height: 1; }
+.logo__name b { font: italic 900 20px/1 "Saira Condensed", sans-serif; text-transform: uppercase; }
+.logo__name small { font: italic 700 13px/1.2 "Saira Condensed", sans-serif; color: var(--p2); text-transform: uppercase; letter-spacing: .18em; }
+.nav__links { display: flex; gap: 22px; }
+.nav__links a { color: var(--muted); font-weight: 500; min-height: 44px; display: flex; align-items: center; }
+.nav__links a:hover { color: var(--ink); }
+@media (max-width: 900px) { .nav__links { display: none; } }
+@media (max-width: 520px) { .nav .btn span { display: none; } .nav .btn { padding: 0 16px; } .strip .wrap span:last-child { display: none; } }
+
+/* hero */
+.hero { position: relative; isolation: isolate; padding: clamp(40px, 6vw, 88px) 0 0; overflow: hidden; background: #07050b; }
+.scene { position: relative; z-index: -1; margin-top: clamp(-300px, -17vw, -60px); }
+.scene img { width: 100%; height: auto; }
+.scene::before, .scene::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
+.scene::before { top: 0; height: 30%; background: linear-gradient(#07050b, transparent); }
+.scene::after { bottom: 0; height: 18%; background: linear-gradient(transparent, var(--bg)); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(24px, 4vw, 64px); align-items: start; position: relative; z-index: 1; }
+.hero__copy { padding-bottom: 24px; display: grid; gap: 20px; }
+.tag { display: inline-flex; width: fit-content; gap: 10px; align-items: center; padding: 6px 14px; background: rgb(162 77 255 / .16); box-shadow: inset 0 0 0 1px rgb(162 77 255 / .45); font: italic 700 15px/1.2 "Saira Condensed", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--p2); }
+.hero h1 { font-size: clamp(64px, 10vw, 150px); }
+.hero h1 .l2 { display: block; color: var(--p2); font-size: .62em; letter-spacing: .14em; margin-top: .1em; }
+.motto { font: italic 800 clamp(20px, 2.2vw, 28px)/1 "Saira Condensed", sans-serif; text-transform: uppercase; letter-spacing: .28em; color: #ddd8e5; }
+.motto i { color: var(--p2); font-style: normal; }
+.hero__lead { color: #cfc8d9; max-width: 42ch; }
+.hero__call { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.aka { color: var(--muted); font-size: 15px; }
+.aka b { color: var(--ink); font-weight: 600; }
+
+/* quote builder */
+.qb { background: var(--panel); border: 1px solid var(--line-2); border-radius: 18px; box-shadow: 0 30px 80px -30px rgb(162 77 255 / .55); padding: 24px clamp(18px, 3vw, 30px) 28px; position: relative; }
+.qb::before { content: ""; position: absolute; inset: -1px -1px auto; height: 4px; background: linear-gradient(90deg, var(--p-deep), var(--p2), var(--p-deep)); border-radius: 18px 18px 0 0; }
+.qb__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.qb__top h2 { font-size: 34px; }
+.qb__top span { color: var(--muted); font-size: 15px; white-space: nowrap; }
+.dots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0 20px; }
+.dots i { height: 5px; background: var(--panel-2); transition: background-color 300ms; transform: skewX(-20deg); }
+.dots i.on { background: var(--p); }
+.stepq { display: none; gap: 16px; }
+.stepq.on { display: grid; animation: in 380ms cubic-bezier(.23,1,.32,1); }
+@keyframes in { from { opacity: 0; transform: translateX(14px); } }
+@media (prefers-reduced-motion: reduce) { .stepq.on { animation: none; } }
+.stepq h3 { font-size: 19px; font-weight: 600; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tile, .size { position: relative; }
+.tile input, .size input { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
+.tile span { display: grid; justify-items: center; gap: 6px; padding: 14px 6px 12px; min-height: 96px; text-align: center; font-size: 14px; font-weight: 600; line-height: 1.2; background: var(--panel-2); border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; transition: box-shadow 150ms, background-color 150ms, transform 150ms; }
+.tile span:active, .size span:active { transform: scale(.97); }
+.tile svg { width: 36px; height: 36px; color: var(--muted); transition: color 150ms; }
+.tile input:checked + span { background: rgb(162 77 255 / .18); box-shadow: inset 0 0 0 2px var(--p); }
+.tile input:checked + span svg { color: #fff; }
+.tile input:focus-visible + span, .size input:focus-visible + span { outline: 2px solid var(--p2); outline-offset: 2px; }
+.trailer { background: radial-gradient(70% 90% at 50% 100%, rgb(162 77 255 / .25), transparent 70%), var(--bg); border-radius: 12px; padding: 10px; box-shadow: inset 0 0 0 1px var(--line); }
+.trailer svg { width: 100%; height: auto; display: block; }
+.trailer .junk rect, .trailer .junk circle { transition: opacity 280ms ease, transform 380ms cubic-bezier(.34,1.4,.64,1); transform-box: fill-box; transform-origin: bottom; }
+.trailer .junk .off { opacity: 0; transform: translateY(-18px) scale(.8); }
+.sizes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.size span { display: grid; place-items: center; min-height: 56px; padding: 6px 4px; text-align: center; font: italic 800 15px/1.05 "Saira Condensed", sans-serif; text-transform: uppercase; background: var(--panel-2); border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; transition: box-shadow 150ms, background-color 150ms; }
+.size input:checked + span { background: var(--p); box-shadow: none; }
+.size-note { color: var(--muted); font-size: 15px; min-height: 1.5em; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.fields .full { grid-column: 1 / -1; }
+.f { display: grid; gap: 5px; }
+.f > span { font-size: 14px; color: var(--muted); font-weight: 500; }
+input, select, textarea { width: 100%; min-height: 48px; padding: 11px 13px; border: 0; border-radius: 10px; background: var(--panel-2); color: var(--ink); font: 16px/1.4 "Barlow", sans-serif; box-shadow: inset 0 0 0 1px var(--line-2); }
+textarea { min-height: 80px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: none; box-shadow: inset 0 0 0 2px var(--p); }
+input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #ff6f8e; }
+.qb__nav { display: flex; gap: 8px; margin-top: 4px; }
+.qb__nav .btn { flex: 1; }
+.qb__nav .btn[hidden] { display: none; }
+.err { color: #ff8ea6; font-size: 15px; min-height: 0; }
+.err:empty { display: none; }
+.fine { color: var(--muted); font-size: 14px; text-align: center; margin-top: 12px; }
+.sum { display: grid; gap: 14px; }
+.sum pre { margin: 0; white-space: pre-wrap; background: var(--bg); padding: 14px; border-radius: 10px; font: 15px/1.5 "Barlow", sans-serif; color: #dcd6e4; box-shadow: inset 0 0 0 1px var(--line); }
+.sum__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sum__btns .btn:first-child { grid-column: 1 / -1; }
+.sum p { color: var(--muted); }
+
+/* services */
+.sec { padding-block: clamp(72px, 10vw, 128px); }
+.sec__h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; margin-bottom: 40px; }
+.sec__h h2 { font-size: clamp(44px, 6vw, 80px); }
+.sec__h p { color: var(--muted); max-width: 40ch; }
+.svc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+.svc article { padding: 32px 22px 30px; display: grid; gap: 12px; align-content: start; border-left: 1px solid var(--line); position: relative; }
+.svc article:first-child { border-left: 0; }
+.svc article::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--p); transform: scaleX(0); transform-origin: left; transition: transform 400ms cubic-bezier(.23,1,.32,1); }
+@media (hover: hover) { .svc article:hover::after { transform: scaleX(1); } }
+.svc svg { width: 52px; height: 52px; color: #fff; filter: drop-shadow(0 0 14px rgb(162 77 255 / .7)); }
+.svc h3 { font: italic 900 26px/1 "Saira Condensed", sans-serif; text-transform: uppercase; }
+.svc p { color: var(--muted); font-size: 16px; }
+.svc a { color: var(--p2); font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 1000px) { .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } .svc article { border-left: 0; border-top: 1px solid var(--line); } .svc article:nth-child(even) { border-left: 1px solid var(--line); } .svc article:first-child, .svc article:nth-child(2) { border-top: 0; } }
+@media (max-width: 560px) { .svc { grid-template-columns: minmax(0, 1fr); } .svc article:nth-child(even) { border-left: 0; } .svc article:nth-child(2) { border-top: 1px solid var(--line); } .svc article { grid-template-columns: 52px minmax(0, 1fr); column-gap: 18px; } .svc article > :not(svg) { grid-column: 2; } .svc svg { grid-row: 1 / span 3; } }
+
+/* the deal */
+.deal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.deal article { position: relative; overflow: hidden; padding: clamp(28px, 4vw, 48px); border-radius: 18px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 14px; align-content: end; min-height: 340px; }
+.deal article:first-child { background: linear-gradient(135deg, var(--p-deep), #2a0f4f 70%); }
+.deal .big { font-size: clamp(90px, 13vw, 190px); }
+.deal h3 { font: italic 900 clamp(30px, 3.4vw, 44px)/1 "Saira Condensed", sans-serif; text-transform: uppercase; }
+.deal p { color: #d4cde0; max-width: 40ch; }
+.deal article:first-child p { color: #e8dcfb; }
+
+.band { background: var(--p); margin-block: 24px; overflow: hidden; clip-path: polygon(0 12%, 100% 0, 100% 88%, 0 100%); }
+.band__track { display: flex; width: max-content; animation: run 28s linear infinite; }
+.band ul { display: flex; list-style: none; margin: 0; padding: 24px 0; }
+.band li { display: flex; align-items: center; gap: 18px; padding-right: 40px; font: italic 900 clamp(26px, 3vw, 38px)/1 "Saira Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; color: #fff; }
+.band li::before { content: ""; width: 26px; height: 15px; border-left: 5px solid #fff; border-bottom: 5px solid #fff; transform: rotate(-45deg) translateY(-6px); }
+@keyframes run { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .band__track { animation: none; flex-wrap: wrap; width: auto; } .band ul[aria-hidden] { display: none; } .band ul { flex-wrap: wrap; justify-content: center; padding-inline: 20px; } }
+
+/* questions */
+.qs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.qs article { padding: 26px; border-radius: 16px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 10px; align-content: start; }
+.qs h3 { font-size: 20px; font-weight: 600; }
+.qs p { color: var(--muted); }
+@media (max-width: 960px) { .hero__grid { grid-template-columns: minmax(0, 1fr); } .hero__copy { padding-bottom: 8px; } .hero { display: flex; flex-direction: column; } .hero__grid { display: contents; } .hero__copy, .qb { width: var(--wrap); margin-inline: auto; } .hero__copy { order: 1; } .scene { order: 2; margin-top: -30px; } .qb { order: 3; margin-top: -48px; margin-bottom: 40px; } .scene img { height: clamp(280px, 62vw, 440px); object-fit: cover; object-position: 70% 50%; } .deal, .qs { grid-template-columns: minmax(0, 1fr); } .deal article { min-height: 260px; } }
+@media (min-width: 600px) and (max-width: 960px) { .qs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sizes { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fields { grid-template-columns: minmax(0, 1fr); } .qb__top h2 { font-size: 28px; } }
+
+/* giant number footer */
+.callout { text-align: center; padding-block: clamp(72px, 10vw, 130px) 40px; background: radial-gradient(60% 80% at 50% 0%, rgb(162 77 255 / .28), transparent 70%); border-top: 1px solid var(--line); }
+.callout p.k { font: italic 800 clamp(18px, 2vw, 24px)/1 "Saira Condensed", sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--p2); }
+.callout .num { display: inline-flex; align-items: center; gap: .15em; font-size: clamp(40px, 12vw, 176px); margin: 14px 0 10px; white-space: nowrap; }
+.callout .num svg { width: .62em; height: .62em; color: var(--p2); flex: none; }
+.callout .mail { display: inline-flex; gap: 10px; align-items: center; font-size: clamp(17px, 2.2vw, 26px); color: #ddd6e8; overflow-wrap: anywhere; min-height: 44px; }
+.callout .mail svg { width: 1.1em; height: 1.1em; color: var(--p2); flex: none; }
+.callout__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
+footer { border-top: 1px solid var(--line); padding-block: 26px; color: var(--muted); font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+.credit { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; font-size: 15px; }
+.credit a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: rgb(255 90 31 / .1); box-shadow: inset 0 0 0 1px rgb(255 90 31 / .35); color: #ffb08f; font-weight: 600; transition: background-color 200ms; }
+.credit a:hover { background: rgb(255 90 31 / .2); }
+.credit a strong { color: #fff; }
+footer b { font: italic 800 16px "Saira Condensed", sans-serif; text-transform: uppercase; letter-spacing: .2em; color: var(--ink); }
+
+.dock { display: none; }
+@media (max-width: 700px) {
+  .dock { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; position: fixed; z-index: 50; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .dock .btn { min-height: 54px; box-shadow: 0 10px 30px -8px rgb(0 0 0 / .9); }
+  footer { padding-bottom: 96px; }
+}
+.ribbon { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 60; background: #111; color: #fafaf9; border-radius: 999px; padding: 10px 10px 10px 20px; display: flex; gap: 14px; align-items: center; font: 500 14px system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,.3); white-space: nowrap; }
+.ribbon a { background: #ff5a1f; color: #111; padding: 8px 14px; border-radius: 999px; font-weight: 600; }
+@media (max-width: 700px) { .ribbon { bottom: calc(80px + env(safe-area-inset-bottom)); } .ribbon span { display: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3h2.6l1.5 4-2 1.3a11 11 0 0 0 7 7l1.3-2 4 1.5v2.6A2.6 2.6 0 0 1 18.4 20 15.4 15.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.6 3Z" fill="currentColor"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-house" viewBox="0 0 64 64"><path d="M8 30 32 10l24 20M14 26v28h36V26" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><rect x="26" y="36" width="12" height="18" fill="none" stroke="currentColor" stroke-width="3.5"/><rect x="29" y="22" width="6" height="6" fill="#c88cff"/></symbol>
+  <symbol id="i-sofa" viewBox="0 0 64 64"><path d="M12 30v-8a6 6 0 0 1 6-6h28a6 6 0 0 1 6 6v8" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M6 32a5 5 0 0 1 10 0v6h32v-6a5 5 0 0 1 10 0v14H6V32Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M10 46v6M54 46v6" stroke="currentColor" stroke-width="3.5"/><path d="M18 30h28" stroke="#c88cff" stroke-width="3.5"/></symbol>
+  <symbol id="i-fridge" viewBox="0 0 64 64"><rect x="18" y="6" width="28" height="52" rx="3" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M18 26h28" stroke="currentColor" stroke-width="3.5"/><path d="M23 13v7M23 32v10" stroke="#c88cff" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-hat" viewBox="0 0 64 64"><path d="M12 42a20 20 0 0 1 40 0" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M6 42h52v6H6z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M28 22V16h8v6" fill="none" stroke="#c88cff" stroke-width="3.5"/></symbol>
+  <symbol id="i-garage" viewBox="0 0 64 64"><path d="M6 24 32 8l26 16v32H6V24Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M16 56V30h32v26" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M16 37h32M16 44h32M16 51h32" stroke="#c88cff" stroke-width="3"/></symbol>
+  <symbol id="i-more" viewBox="0 0 64 64"><rect x="10" y="22" width="44" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M6 22h52M26 32h12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M24 14h16" stroke="#c88cff" stroke-width="3.5" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="strip"><div class="wrap"><span>Milwaukee area &amp; all surrounding areas</span><span>Fully insured · Free quotes</span></div></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Triple Load Hauling home">
+      <span class="logo__mark disp chrome">T<span>L</span>H</span>
+      <span class="logo__name"><b>Triple Load</b><small>Hauling</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Main"><a href="#services">Services</a><a href="#deal">Pricing</a><a href="#questions">Questions</a></nav>
+    <a class="btn btn--p" href="tel:+12625052163"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>262-505-2163</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="tag">Your local junk removal experts</p>
+        <h1 id="h1" class="disp"><span class="chrome">Triple Load</span><span class="l2">Hauling</span></h1>
+        <p class="motto">Haul <i>•</i> Remove <i>•</i> Relax</p>
+        <p class="hero__lead">Household junk, furniture, appliances, construction debris, and garage and basement cleanouts. We come look for free, and once we see the job, the price is final.</p>
+        <div class="hero__call">
+          <a class="btn btn--w" href="tel:+12625052163"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 262-505-2163</a>
+          <p class="aka">Also known as <b>TBG Junk</b></p>
+        </div>
+      </div>
+
+      <form class="qb" id="qb" novalidate aria-labelledby="qb-h">
+        <div class="qb__top"><h2 id="qb-h" class="disp">Book a free quote</h2><span id="qb-count">Step 1 of 3</span></div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+        <fieldset class="stepq on" data-step="1" style="border:0;margin:0;padding:0">
+          <legend class="sr" style="position:absolute;left:-9999px">What needs to go</legend>
+          <h3>What needs to go? Pick all that apply.</h3>
+          <div class="tiles" id="tiles"></div>
+        </fieldset>
+
+        <fieldset class="stepq" data-step="2" style="border:0;margin:0;padding:0">
+          <legend style="position:absolute;left:-9999px">How much is there</legend>
+          <h3>About how much is there?</h3>
+          <div class="trailer" aria-hidden="true">
+            <svg viewBox="0 0 400 150">
+              <rect x="20" y="22" width="300" height="96" rx="4" fill="#1d1724" stroke="#4a3d5a" stroke-width="3"/>
+              <g class="junk" id="junk"></g>
+              <rect x="20" y="22" width="300" height="96" rx="4" fill="none" stroke="#c88cff" stroke-width="3"/>
+              <text x="170" y="80" text-anchor="middle" font-family="Saira Condensed" font-style="italic" font-weight="900" font-size="34" fill="rgb(255 255 255 / .12)">TLH</text>
+              <path d="M320 98h40l18 20" fill="none" stroke="#4a3d5a" stroke-width="4"/>
+              <circle cx="90" cy="126" r="16" fill="#09060d" stroke="#aaa3b5" stroke-width="4"/><circle cx="135" cy="126" r="16" fill="#09060d" stroke="#aaa3b5" stroke-width="4"/>
+            </svg>
+          </div>
+          <div class="sizes" id="sizes"></div>
+          <p class="size-note" id="size-note" aria-live="polite">Not sure? Pick your best guess. We confirm it when we come look.</p>
+        </fieldset>
+
+        <fieldset class="stepq" data-step="3" style="border:0;margin:0;padding:0">
+          <legend style="position:absolute;left:-9999px">Your details</legend>
+          <h3>When, and where do we text you?</h3>
+          <div class="fields">
+            <label class="f"><span>Your name</span><input id="f-name" autocomplete="name"></label>
+            <label class="f"><span>Phone</span><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+            <label class="f full"><span>Address or ZIP code</span><input id="f-addr" autocomplete="street-address"></label>
+            <label class="f"><span>Preferred day</span><input id="f-date" type="date"></label>
+            <label class="f"><span>Time of day</span><select id="f-time"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+            <label class="f full"><span>Anything we should know</span><textarea id="f-notes" placeholder="Stairs, which floor, anything heavy"></textarea></label>
+          </div>
+        </fieldset>
+
+        <div class="stepq" data-step="4">
+          <div class="sum">
+            <h3 class="disp" style="font-size:30px">Your quote request is ready</h3>
+            <p>Send it to us by text or email. If neither opens, copy it and text it to 262-505-2163.</p>
+            <pre id="f-msg"></pre>
+            <div class="sum__btns">
+              <a class="btn btn--p" id="f-sms" href="#"><svg aria-hidden="true"><use href="#i-chat"/></svg>Send by text</a>
+              <a class="btn btn--o" id="f-mail" href="#"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+              <button class="btn btn--o" type="button" id="f-copy">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="err" id="err" role="alert"></p>
+        <div class="qb__nav">
+          <button class="btn btn--o" type="button" id="back" hidden>Back</button>
+          <button class="btn btn--p" type="submit" id="next">Next</button>
+        </div>
+        <p class="fine">We never charge just to come take a look.</p>
+      </form>
+    </div>
+    <div class="scene"><img src="assets/img/hero.svg" alt="The Triple Load Hauling pickup towing a trailer piled with a couch, fridge, mattress and boxes through the city at night" width="1600" height="800"></div>
+  </section>
+
+  <section class="sec" id="services" aria-labelledby="svc-h">
+    <div class="wrap">
+      <div class="sec__h"><h2 id="svc-h" class="disp chrome">What we haul</h2><p>If it is in the way, we take it. Fast and reliable service from a professional, courteous crew.</p></div>
+      <div class="svc" id="svc"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="deal" aria-labelledby="deal-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec__h"><h2 id="deal-h" class="disp chrome">Straight pricing</h2><p>Prices depend on how big or small the job is. Here is the deal, every time.</p></div>
+      <div class="deal">
+        <article><p class="big disp chrome">$0</p><h3>To come take a look</h3><p>We will never charge just to come take a look at what we are dealing with.</p></article>
+        <article><p class="big disp purp">Final</p><h3>Once we see the job</h3><p>Prices are final once we get to the job and figure everything out. The price you hear is the price you pay.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-label="Why customers pick us">
+    <div class="band__track">
+      <ul><li>Fast &amp; reliable service</li><li>Affordable rates</li><li>Professional &amp; courteous</li><li>Fully insured</li></ul>
+      <ul aria-hidden="true"><li>Fast &amp; reliable service</li><li>Affordable rates</li><li>Professional &amp; courteous</li><li>Fully insured</li></ul>
+    </div>
+  </div>
+
+  <section class="sec" id="questions" aria-labelledby="q-h">
+    <div class="wrap">
+      <div class="sec__h"><h2 id="q-h" class="disp chrome">Questions</h2><p>Short answers to what people ask before booking.</p></div>
+      <div class="qs">
+        <article><h3>Do you charge to come look?</h3><p>No. Coming out to see the job is free, every time.</p></article>
+        <article><h3>How much will it cost?</h3><p>It depends on how big or small the job is. Once we see it, the price is final.</p></article>
+        <article><h3>Where do you work?</h3><p>Milwaukee and all surrounding areas. Not sure if you are covered? Call or text 262-505-2163.</p></article>
+        <article><h3>What do you take?</h3><p>Household junk, furniture, appliances, construction debris, and garage and basement cleanouts.</p></article>
+        <article><h3>Are you insured?</h3><p>Yes. Triple Load Hauling is fully insured.</p></article>
+        <article><h3>Is TBG Junk the same company?</h3><p>Yes. Triple Load Hauling is also known as TBG Junk.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="callout" aria-labelledby="call-h">
+    <div class="wrap">
+      <p class="k" id="call-h">Call or text today</p>
+      <a class="num disp chrome" href="tel:+12625052163"><svg aria-hidden="true"><use href="#i-phone"/></svg>262-505-2163</a><br>
+      <a class="mail" href="mailto:tripleloadhaulingco@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>tripleloadhaulingco@gmail.com</a>
+      <div class="callout__btns"><a class="btn btn--p" href="#qb">Book a free quote</a></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><b>Triple Load Hauling</b><span>Your local junk removal experts · Also known as TBG Junk</span><span>&copy; 2026</span></div>
+  <div class="wrap credit"><span>Need a site like this for your business?</span><a href="https://calendar.app.google/zRW51muyHd9iptGQ9" target="_blank" rel="noopener">Website by <strong>Main Door Studio</strong> →</a></div>
+</footer>
+
+<div class="ribbon"><span>Client site by Main Door Studio</span><a href="../../index.html#work">Back to our work</a></div>
+
+<div class="dock"><a class="btn btn--p" href="tel:+12625052163"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call now</a><a class="btn btn--w" href="#qb">Free quote</a></div>
+
+<script>
+{
+  const PHONE = '+12625052163', EMAIL = 'tripleloadhaulingco@gmail.com';
+  const $ = (id) => document.getElementById(id);
+  const services = [
+    { k: 'Household junk', icon: 'i-house', text: 'Clutter, bags, boxes and everything in between, cleared out of the house.' },
+    { k: 'Furniture', icon: 'i-sofa', text: 'Couches, mattresses, dressers and tables. We do the carrying.' },
+    { k: 'Appliances', icon: 'i-fridge', text: 'Fridges, washers, dryers and stoves, hauled away for you.' },
+    { k: 'Construction debris', icon: 'i-hat', text: 'Drywall, wood, tile and leftovers from a reno or job site.' },
+    { k: 'Garage & basement', icon: 'i-garage', text: 'Full cleanouts, down to a floor you can use again.' },
+  ];
+  $('svc').innerHTML = services.map((s) => `<article><svg aria-hidden="true"><use href="#${s.icon}"/></svg><h3>${s.k}</h3><p>${s.text}</p><a href="#qb" data-pick="${s.k}">Get a quote →</a></article>`).join('');
+  const tileList = [...services, { k: 'Something else', icon: 'i-more' }];
+  $('tiles').innerHTML = tileList.map((s, i) => `<label class="tile"><input type="checkbox" name="items" value="${s.k}" id="t${i}"><span><svg aria-hidden="true"><use href="#${s.icon}"/></svg>${s.k}</span></label>`).join('');
+
+  // load sizes fill the drawn trailer
+  const sizes = [
+    { k: 'One item', n: 1, note: 'One couch, one fridge, one mattress.' },
+    { k: '¼ load', n: 4, note: 'A few pieces, or a small pile.' },
+    { k: '½ load', n: 8, note: 'A room’s worth, or a busy garage corner.' },
+    { k: '¾ load', n: 12, note: 'A big cleanout or a reno’s leftovers.' },
+    { k: 'Full load', n: 16, note: 'A whole garage, basement or house.' },
+  ];
+  $('sizes').innerHTML = sizes.map((s, i) => `<label class="size"><input type="radio" name="size" value="${s.k}" id="s${i}"><span>${s.k}</span></label>`).join('');
+  const junk = [];
+  const cols = ['#a24dff', '#c88cff', '#6d3bb0', '#e6e1ee', '#8a5cc7', '#4a2c78'];
+  for (let i = 0; i < 16; i++) {
+    const c = i % 8, r = Math.floor(i / 8), w = 30 + ((i * 7) % 9), h = 26 + ((i * 11) % 14);
+    const x = 28 + c * 36, y = 114 - h - r * 42;
+    junk.push(i % 5 === 3 ? `<circle class="off" cx="${x + 17}" cy="${y + h - 15}" r="15" fill="${cols[i % 6]}"/>` : `<rect class="off" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${cols[i % 6]}"/>`);
+  }
+  $('junk').innerHTML = junk.join('');
+  const pieces = [...$('junk').children];
+  const fill = (n) => pieces.forEach((p, i) => { p.classList.toggle('off', i >= n); p.style.transitionDelay = (i < n ? i * 30 : 0) + 'ms'; });
+  $('sizes').addEventListener('change', (e) => { const s = sizes[+e.target.id.slice(1)]; fill(s.n); $('size-note').textContent = s.note; });
+
+  // the steps
+  const form = $('qb'), steps = [...form.querySelectorAll('.stepq')], dots = [...form.querySelectorAll('.dots i')], err = $('err');
+  let step = 1;
+  const show = (n) => {
+    step = n;
+    steps.forEach((s) => s.classList.toggle('on', +s.dataset.step === n));
+    dots.forEach((d, i) => d.classList.toggle('on', i < Math.min(n, 3)));
+    $('qb-count').textContent = n < 4 ? `Step ${n} of 3` : 'Done';
+    $('back').hidden = n === 1;
+    $('next').hidden = n === 4;
+    $('next').textContent = n === 3 ? 'Get my free quote' : 'Next';
+    err.textContent = '';
+  };
+  const now = new Date();
+  $('f-date').min = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const niceDate = (v) => { if (!v) return ''; const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); };
+  $('back').addEventListener('click', () => show(step === 4 ? 3 : step - 1));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const items = [...form.querySelectorAll('input[name=items]:checked')].map((i) => i.value);
+    const size = form.querySelector('input[name=size]:checked');
+    if (step === 1) { if (!items.length) { err.textContent = 'Pick at least one thing, or choose “Something else”.'; return; } return show(2); }
+    if (step === 2) { if (!size) { err.textContent = 'Pick your best guess. We confirm it when we come look.'; return; } return show(3); }
+    const name = $('f-name'), phone = $('f-phone');
+    name.removeAttribute('aria-invalid'); phone.removeAttribute('aria-invalid');
+    if (!name.value.trim()) { name.setAttribute('aria-invalid', 'true'); err.textContent = 'Add your name so we know who to ask for.'; name.focus(); return; }
+    if (phone.value.replace(/\D/g, '').length < 10) { phone.setAttribute('aria-invalid', 'true'); err.textContent = 'Add a phone number we can text back.'; phone.focus(); return; }
+    const msg = [
+      'Free quote request (website)',
+      `Name: ${name.value.trim()}`,
+      `Phone: ${phone.value.trim()}`,
+      $('f-addr').value.trim() && `Address/ZIP: ${$('f-addr').value.trim()}`,
+      `Hauling: ${items.join(', ')}`,
+      `Size: ${size.value}`,
+      `When: ${niceDate($('f-date').value) || 'Any day'}, ${$('f-time').value}`,
+      $('f-notes').value.trim() && `Notes: ${$('f-notes').value.trim()}`,
+    ].filter(Boolean).join('\n');
+    $('f-msg').textContent = msg;
+    $('f-sms').href = `sms:${PHONE}?&body=${encodeURIComponent(msg)}`;
+    $('f-mail').href = `mailto:${EMAIL}?subject=${encodeURIComponent('Free quote request from ' + name.value.trim())}&body=${encodeURIComponent(msg)}`;
+    show(4);
+  });
+  $('f-copy').addEventListener('click', async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText($('f-msg').textContent); b.textContent = 'Copied'; } catch { b.textContent = 'Select text to copy'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 2200);
+  });
+
+  // "Get a quote" on a service pre-ticks it in step 1
+  $('svc').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-pick]'); if (!a) return;
+    const box = form.querySelector(`input[name=items][value="${a.dataset.pick}"]`);
+    if (box) box.checked = true;
+    show(1);
+  });
+}
+</script>
+</body>
+</html>
