@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Main Door Studio: websites for small businesses</title>
 <meta name="description" content="Main Door Studio designs and builds websites for small businesses. Fixed prices from $500, live in 3 to 4 weeks. Book a free call.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Main Door Studio">
+<meta property="og:title" content="Main Door Studio: websites for small businesses">
+<meta property="og:description" content="Fixed prices from $500. Designed around your customers and live in 3 to 4 weeks. Book a free 30-minute call.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Main Door Studio: websites for small businesses">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dadada">
+<!-- When the site moves to its own domain, add: <link rel="canonical" href="https://YOUR-DOMAIN/"> and make og:image a full https:// address -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Main Door Studio","description":"Website design and development for small businesses. Fixed prices from $500, live in 3 to 4 weeks.","priceRange":"$500 to $1,200","address":{"@type":"PostalAddress","addressLocality":"Milwaukee","addressRegion":"WI","addressCountry":"US"},"areaServed":"United States","serviceType":["Website design","Website development","Website care plan"]}
+</script>
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -42,23 +56,26 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ============ HERO ============ */
 .hero { position: relative; height: calc(938 * var(--u)); min-height: 620px; background: var(--paper); overflow: hidden; }
-.hero__photo { position: absolute; left: calc(338 * var(--u)); top: calc(-60 * var(--u)); width: calc(764 * var(--u)); height: calc(1024 * var(--u)); will-change: transform; }
+.hero__photo { position: absolute; left: calc(372 * var(--u)); top: calc(-60 * var(--u)); width: calc(764 * var(--u)); height: calc(1024 * var(--u)); will-change: transform; }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(#000 80%, transparent);
   -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(#000 80%, transparent); mask-composite: intersect; }
 
 .topbar { position: absolute; z-index: 5; left: calc(57 * var(--u)); right: calc(57 * var(--u)); top: calc(61 * var(--u)); display: flex; align-items: center; gap: calc(24 * var(--u)); }
-.seg { position: relative; display: flex; padding: 4px; height: calc(48 * var(--u)); min-height: 44px; border-radius: 999px; background: #fff; box-shadow: 0 1px 0 rgb(0 0 0 / .04); }
+.brand { display: flex; align-items: center; min-height: 44px; } .brand img { height: calc(40 * var(--u)); min-height: 30px; width: auto; }
+.menu-btn { display: none; }
+.sheet { display: none; }
+.seg { position: relative; display: flex; padding: 4px; height: calc(52 * var(--u)); min-height: 52px; border-radius: 999px; background: #fff; box-shadow: 0 1px 0 rgb(0 0 0 / .04); }
 .seg a { position: relative; z-index: 1; display: grid; place-items: center; padding: 0 calc(18 * var(--u)); border-radius: 999px; font-size: max(13px, calc(14 * var(--u))); color: #444; transition: color .3s; }
 .seg a.on { color: #fff; }
 .seg__pill { position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px; background: var(--ink); transition: transform .45s var(--ease), width .45s var(--ease); }
-.topbar__meta { margin-left: auto; max-width: calc(190 * var(--u)); text-align: right; font-size: max(12px, calc(13 * var(--u))); color: #555; line-height: 1.35; }
+.topbar__meta { margin-left: auto; max-width: calc(250 * var(--u)); text-align: right; font-size: max(12px, calc(13 * var(--u))); color: #333; line-height: 1.35; padding: 8px 14px; border-radius: 12px; background: rgb(255 255 255 / .62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .topbar__meta b { display: block; color: var(--ink); font-weight: 600; }
 
-.title { position: absolute; z-index: 3; left: calc(57 * var(--u)); top: calc(232 * var(--u)); font-family: "Archivo", sans-serif; font-stretch: 104%; font-weight: 640; font-size: calc(98 * var(--u)); line-height: .86; letter-spacing: -.06em; text-transform: uppercase; }
+.title { position: absolute; z-index: 3; left: calc(57 * var(--u)); top: calc(200 * var(--u)); margin: 0; font-family: "Archivo", sans-serif; font-stretch: 100%; font-weight: 640; font-size: calc(54 * var(--u)); line-height: .9; letter-spacing: -.055em; text-transform: uppercase; }
 .title span { display: block; overflow: hidden; padding-bottom: .04em; }
 .title span i { display: block; font-style: normal; }
-.title sup { position: absolute; left: calc(300 * var(--u)); top: calc(18 * var(--u)); font: 500 calc(15 * var(--u)) "Inter Tight", sans-serif; letter-spacing: 0; text-transform: none; }
+.title span:last-child i { color: #5c5c5c; }
 
 .about { position: absolute; z-index: 3; left: calc(57 * var(--u)); top: calc(458 * var(--u)); width: calc(300 * var(--u)); display: grid; gap: calc(18 * var(--u)); justify-items: start; }
 .tag { display: inline-flex; align-items: center; gap: 8px; font-size: max(12px, calc(13 * var(--u))); letter-spacing: .04em; color: #333; }
@@ -69,15 +86,17 @@ ul { margin: 0; padding: 0; list-style: none; }
 .sc { position: relative; border-radius: calc(8 * var(--u)); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: calc(14 * var(--u)); color: #fff; }
 .sc--dark { background: #161616; }
 .sc b { font-family: "Archivo", sans-serif; font-stretch: 104%; font-weight: 640; font-size: calc(34 * var(--u)); letter-spacing: -.04em; line-height: 1; display: block; }
-.sc small { font-size: max(11px, calc(12 * var(--u))); color: #bbb; }
-.sc__bar { display: flex; justify-content: space-between; align-items: center; background: #fff; color: var(--ink); border-radius: 999px; padding: calc(7 * var(--u)) calc(12 * var(--u)); font-size: max(11px, calc(12 * var(--u))); transition: background .2s; }
+.sc small { font-size: max(12px, calc(13 * var(--u))); color: #bbb; }
+.sc__bar { min-height: 44px; display: flex; justify-content: space-between; align-items: center; background: #fff; color: var(--ink); border-radius: 999px; padding: calc(7 * var(--u)) calc(12 * var(--u)); font-size: max(11px, calc(12 * var(--u))); transition: background .2s; }
 .sc__bar:hover { background: var(--accent); }
 .sc--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; filter: grayscale(1) brightness(.3) blur(1.5px); transform: scale(1.05); }
 .sc--photo > * { position: relative; }
 .sc--photo .feed { display: flex; justify-content: space-between; font-size: max(10px, calc(11 * var(--u))); color: #ddd; border-top: 1px solid rgb(255 255 255 / .35); padding-top: calc(6 * var(--u)); }
-.sc--photo .num { text-align: right; }
+.sc--plain { background: #262626; }
+.sc--plain .feed { font-size: max(12px, calc(13 * var(--u))); color: #ccc; border-top: 1px solid rgb(255 255 255 / .3); padding-top: calc(6 * var(--u)); }
+.sc--plain .num { text-align: right; }
 
-.plate { position: absolute; z-index: 4; left: calc(538 * var(--u)); top: calc(560 * var(--u)); width: calc(364 * var(--u)); height: calc(73 * var(--u)); display: flex; align-items: center; gap: calc(14 * var(--u)); padding: 0 calc(20 * var(--u)); border-radius: calc(12 * var(--u)); background: rgb(20 20 20 / .55); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); }
+.plate { position: absolute; z-index: 4; left: calc(572 * var(--u)); top: calc(560 * var(--u)); width: calc(364 * var(--u)); height: calc(73 * var(--u)); display: flex; align-items: center; gap: calc(14 * var(--u)); padding: 0 calc(20 * var(--u)); border-radius: calc(12 * var(--u)); background: rgb(20 20 20 / .55); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); }
 .plate img { height: calc(34 * var(--u)); width: auto; }
 .plate span { font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 600; font-size: calc(22 * var(--u)); letter-spacing: .04em; }
 .plate svg { margin-left: auto; width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
@@ -170,6 +189,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 .cursor.on { scale: 1; }
 @media (hover: none), (pointer: coarse) { .browser { cursor: pointer; } .cursor { display: none; } }
 
+.more { display: none; }
+@media (max-width: 760px) {
+  .stack:not(.all) .slot:nth-child(n+4) { display: none; }
+  .stack:not(.all) .slot:nth-child(3) { height: auto; }
+  .more { display: flex; justify-content: center; padding: 8px 16px 40px; }
+}
 /* photos: two rows of real photographs slide opposite ways as you scroll, with the trades in between */
 .photos { overflow: hidden; padding: calc(60 * var(--u)) 0 calc(130 * var(--u)); display: grid; gap: 12px; }
 .photos__head { text-align: center; width: var(--wrap); margin: 0 auto calc(40 * var(--u)); display: grid; justify-items: center; }
@@ -185,6 +210,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 .row--words i { width: .22em; height: .22em; flex: none; border-radius: 50%; background: var(--accent); font-size: calc(78 * var(--u)); }
 .magnet { display: inline-block; }
 
+/* about */
+.about-panel { display: grid; grid-template-columns: calc(360 * var(--u)) 1fr; gap: calc(56 * var(--u)); align-items: center; }
+.about__mark, .about__me { aspect-ratio: 4 / 5; border-radius: calc(10 * var(--u)); background: radial-gradient(80% 60% at 50% 40%, #2a2a2a, #121212); display: grid; place-items: center; width: 100%; object-fit: cover; }
+.about__mark img { width: 62%; height: auto; opacity: .9; }
+.about-panel h2 { font-size: calc(55 * var(--u)); line-height: 1.02; letter-spacing: -.035em; font-weight: 500; }
+.about__lead { margin-top: calc(22 * var(--u)); color: #bdbdbd; font-size: max(16px, calc(19 * var(--u))); line-height: 1.55; max-width: 52ch; }
+.facts { margin-top: calc(30 * var(--u)); display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(10 * var(--u)); }
+.facts li { display: grid; gap: 6px; padding: calc(18 * var(--u)); border-radius: calc(8 * var(--u)); background: #141414; box-shadow: inset 0 0 0 1px var(--hair); }
+.facts b { font-weight: 500; font-size: max(15px, calc(17 * var(--u))); }
+.facts span { color: #a9a9a9; font-size: max(14px, calc(14 * var(--u))); }
 /* prices */
 .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(10 * var(--u)); }
 .p { border-radius: calc(8 * var(--u)); padding: calc(28 * var(--u)); display: flex; flex-direction: column; gap: calc(18 * var(--u)); min-height: calc(380 * var(--u)); background: #141414; box-shadow: inset 0 0 0 1px var(--hair); transition: transform .5s var(--ease); }
@@ -201,6 +236,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .p li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .5; flex: none; }
 .p .btn { align-self: stretch; }
 
+.price-note { margin-top: calc(18 * var(--u)); color: #a9a9a9; font-size: max(14px, calc(15 * var(--u))); max-width: 80ch; }
+.price-note b { color: var(--text); font-weight: 500; }
 /* process */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--hair-2); }
 .step { padding: calc(28 * var(--u)) calc(28 * var(--u)) 0 0; display: grid; gap: calc(12 * var(--u)); align-content: start; }
@@ -231,7 +268,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 footer { border-top: 1px solid var(--hair); padding: calc(36 * var(--u)) calc(57 * var(--u)) calc(44 * var(--u)); display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; color: #8a8a8a; font-size: max(13px, calc(14 * var(--u))); }
 footer img { height: 34px; width: auto; }
-footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
+footer nav { display: flex; gap: 6px 10px; flex-wrap: wrap; }
+footer nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
 footer a:hover { color: #fff; }
 
 /* reveal */
@@ -244,20 +282,29 @@ footer a:hover { color: #fff; }
   body { font-size: 15px; }
   .hero { height: auto; min-height: 0; display: flex; flex-direction: column; padding: calc(20 * var(--u)) 16px 0; }
   .hero > * { position: relative !important; left: auto !important; right: auto !important; top: auto !important; }
-  .topbar { order: 0; gap: 10px; }
-  .seg a:nth-child(n+4) { display: none; }
-  .seg a { padding: 0 12px; }
-  .topbar__meta { display: none; }
+  .topbar { order: 0; gap: 8px; }
+  .seg, .topbar__meta { display: none; }
+  .brand img { height: 34px; }
   .topbar .btn { margin-left: auto; width: 44px; padding: 0; }
   .topbar .btn .lbl { display: none; }
-  .title { order: 1; margin-top: 48px; font-size: calc(76 * var(--u)); }
-  .title sup { left: auto; right: 0; top: 10px; }
+  .menu-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); cursor: pointer; }
+  .menu-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; overflow: visible; }
+  .menu-btn path { transition: transform .3s var(--ease); transform-origin: 9px 9px; }
+  .menu-btn[aria-expanded="true"] .l1 { transform: translateY(2.5px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .l2 { transform: translateY(-2.5px) rotate(-45deg); }
+  .sheet { display: grid; position: fixed; z-index: 70; left: 12px; right: 12px; top: 76px; padding: 8px; border-radius: 20px; background: #111; box-shadow: 0 24px 48px -16px rgb(0 0 0 / .6); transform-origin: top right;
+    opacity: 0; transform: translateY(-8px) scale(.97); visibility: hidden; transition: opacity .22s var(--ease), transform .22s var(--ease), visibility 0s linear .22s; }
+  .sheet.open { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+  .sheet a:not(.btn) { display: flex; align-items: center; min-height: 52px; padding: 0 16px; border-radius: 14px; color: #f4f4f4; font-size: 18px; }
+  .sheet a:not(.btn):active { background: #222; }
+  .sheet .btn { margin: 6px 4px 4px; height: 52px; }
+  .title { order: 1; margin-top: 40px; font-size: calc(50 * var(--u)); }
   .about { order: 2; width: auto; margin-top: 24px; }
   .hero__photo { order: 3; width: calc(100% + 32px); margin: 28px -16px 0; height: calc(470 * var(--u)); }
   .hero__photo img { -webkit-mask-image: linear-gradient(#000 85%, transparent); mask-image: linear-gradient(#000 85%, transparent); }
   .plate { order: 4; width: auto; height: 62px; margin-top: calc(-96 * var(--u)); }
   .plate span { font-size: 18px; } .plate img { height: 30px; } .plate svg { width: 20px; height: 20px; }
-  .trades { order: 5; margin-top: 26px; color: var(--ink); text-shadow: none; gap: 14px; font-size: 11px; flex-wrap: wrap; }
+  .trades { order: 5; margin-top: 26px; color: var(--ink); text-shadow: none; gap: 8px 16px; font-size: 13px; flex-wrap: wrap; }
   .right { order: 6; width: auto; justify-items: stretch; margin-top: 28px; }
   .glass { justify-self: start; }
   .avail { margin-top: 18px; text-align: left; font-size: 24px; }
@@ -289,6 +336,10 @@ footer a:hover { color: #fff; }
   .step, .step + .step { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--hair); }
   .step h3 { font-size: 24px; }
   .faq { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .about-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .about__mark { aspect-ratio: 16 / 9; }
+  .about-panel h2 { font-size: 38px; }
+  .facts { grid-template-columns: minmax(0, 1fr); }
   .faq__h { font-size: 38px; margin-bottom: 14px; }
   .close__big { font-size: calc(84 * var(--u)); white-space: normal; }
   .sec { padding-bottom: 56px; }
@@ -303,30 +354,36 @@ footer a:hover { color: #fff; }
 </head>
 <body>
 <div class="cursor" aria-hidden="true">Open<br>site</div>
+<nav class="sheet" id="sheet" aria-label="Menu" inert>
+  <a href="#work">Work</a><a href="#prices">Prices</a><a href="#process">Process</a><a href="#about">About</a><a href="#questions">Questions</a>
+  <a class="btn btn--accent" href="https://calendar.app.google/zRW51muyHd9iptGQ9" target="_blank" rel="noopener">Book a free call</a>
+</nav>
 <main>
-  <section class="hero" aria-labelledby="h1">
-    <h1 id="h1" class="sr">Main Door Studio: websites for small businesses</h1>
+  <section class="hero" aria-labelledby="h1" id="top">
 
     <div class="hero__photo" aria-hidden="true"><img src="assets/img/hero-owner-bw.webp" alt="" width="850" height="950"></div>
 
     <div class="topbar" data-in>
+      <a class="brand" href="#top" aria-label="Main Door Studio home"><img src="assets/logo-black.png" alt="Main Door Studio" width="240" height="80"></a>
       <nav class="seg" aria-label="Main">
         <span class="seg__pill" aria-hidden="true"></span>
         <a href="#top" class="on" aria-current="page">Home</a>
         <a href="#work">Work</a>
         <a href="#prices">Prices</a>
         <a href="#process">Process</a>
+        <a href="#about">About</a>
         <a href="#questions">Questions</a>
       </nav>
       <p class="topbar__meta"><b>Booking new projects</b>Working with businesses anywhere</p>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="l1" d="M3 6.5h12"/><path class="l2" d="M3 11.5h12"/></svg></button>
       <a class="btn" href="https://calendar.app.google/zRW51muyHd9iptGQ9" target="_blank" rel="noopener" aria-label="Book a free call"><span class="lbl">Book a free call</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
 
-    <p class="title" id="top" aria-hidden="true"><span><i>Main</i></span><span><i>Door</i></span><sup>(Studio)</sup></p>
+    <h1 class="title" id="h1"><span><i>Websites</i></span> <span><i>for small</i></span> <span><i>businesses</i></span></h1>
 
     <div class="about" data-in>
-      <p class="tag">(ABOUT)</p>
-      <p>Websites for small businesses. Designed around your customers and live in 3 to 4 weeks.</p>
+      <p class="tag">(MAIN DOOR STUDIO)</p>
+      <p>We design and build your website, from the first call to launch day. Fixed price, live in 3 to 4 weeks.</p>
       <a class="btn" href="https://calendar.app.google/zRW51muyHd9iptGQ9" target="_blank" rel="noopener">Book a free call <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
 
@@ -335,9 +392,8 @@ footer a:hover { color: #fff; }
         <div><b>$<span data-count="500">500</span></b><small>Sites start at</small></div>
         <a class="sc__bar" href="#prices">See prices <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-      <div class="sc sc--photo">
-        <img src="assets/img/card-oak-hollow.webp" alt="" width="720" height="960">
-        <p class="feed"><span>Studio</span><span>Weeks to launch</span></p>
+      <div class="sc sc--plain">
+        <p class="feed"><span>Weeks to launch</span></p>
         <p class="num"><b><span data-count="3">3</span>–<span data-count="4">4</span></b><small>From first call to live site</small></p>
       </div>
     </div>
@@ -452,13 +508,31 @@ footer a:hover { color: #fff; }
           </div>
         </article></div>
       </div>
+      <div class="more"><button class="btn btn--light" type="button" aria-expanded="false">See all five sites</button></div>
     </section>
 
     <section class="photos" aria-labelledby="photos-h">
       <div class="photos__head" data-r><p class="eyebrow">(FOR ANY BUSINESS)</p><h2 id="photos-h">A website for any kind of business</h2></div>
-      <div class="row" data-dir="1"><figure aria-hidden="true"><img src="assets/img/gal-latte.webp" alt="" loading="lazy"><figcaption>Cafes</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/salon-curls.jpg" alt="" loading="lazy"><figcaption>Salons</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-grocer.webp" alt="" loading="lazy"><figcaption>Shops and retail</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/bakery-interior.jpg" alt="" loading="lazy"><figcaption>Restaurants</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-protea.webp" alt="" loading="lazy"><figcaption>Florists</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/hero-shop-owner.jpg" alt="" loading="lazy"><figcaption>Owners like you</figcaption></figure><figure><img src="assets/img/gal-latte.webp" alt="Milk poured into a cup of latte art" loading="lazy"><figcaption>Cafes</figcaption></figure><figure><img src="assets/photos/salon-curls.jpg" alt="A woman with long, defined curls" loading="lazy"><figcaption>Salons</figcaption></figure><figure><img src="assets/img/gal-grocer.webp" alt="A woven basket of fresh vegetables" loading="lazy"><figcaption>Shops and retail</figcaption></figure><figure><img src="assets/photos/bakery-interior.jpg" alt="A busy dining room" loading="lazy"><figcaption>Restaurants</figcaption></figure><figure><img src="assets/img/gal-protea.webp" alt="Copper and green flower buds in a black bucket" loading="lazy"><figcaption>Florists</figcaption></figure><figure><img src="assets/photos/hero-shop-owner.jpg" alt="A smiling cafe owner behind the counter" loading="lazy"><figcaption>Owners like you</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-latte.webp" alt="" loading="lazy"><figcaption>Cafes</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/salon-curls.jpg" alt="" loading="lazy"><figcaption>Salons</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-grocer.webp" alt="" loading="lazy"><figcaption>Shops and retail</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/bakery-interior.jpg" alt="" loading="lazy"><figcaption>Restaurants</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-protea.webp" alt="" loading="lazy"><figcaption>Florists</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/hero-shop-owner.jpg" alt="" loading="lazy"><figcaption>Owners like you</figcaption></figure></div>
+      <div class="row" data-dir="1"><figure aria-hidden="true"><img src="assets/img/gal-latte.webp" alt="" loading="lazy"><figcaption>Cafes</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/salon-curls.jpg" alt="" loading="lazy"><figcaption>Salons</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-grocer.webp" alt="" loading="lazy"><figcaption>Shops and retail</figcaption></figure><figure aria-hidden="true"><img src="assets/img/bakery-interior.webp" alt="" loading="lazy"><figcaption>Restaurants</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-protea.webp" alt="" loading="lazy"><figcaption>Florists</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/hero-shop-owner.jpg" alt="" loading="lazy"><figcaption>Owners like you</figcaption></figure><figure><img src="assets/img/gal-latte.webp" alt="Milk poured into a cup of latte art" loading="lazy"><figcaption>Cafes</figcaption></figure><figure><img src="assets/photos/salon-curls.jpg" alt="A woman with long, defined curls" loading="lazy"><figcaption>Salons</figcaption></figure><figure><img src="assets/img/gal-grocer.webp" alt="A woven basket of fresh vegetables" loading="lazy"><figcaption>Shops and retail</figcaption></figure><figure><img src="assets/img/bakery-interior.webp" alt="A busy dining room" loading="lazy"><figcaption>Restaurants</figcaption></figure><figure><img src="assets/img/gal-protea.webp" alt="Copper and green flower buds in a black bucket" loading="lazy"><figcaption>Florists</figcaption></figure><figure><img src="assets/photos/hero-shop-owner.jpg" alt="A smiling cafe owner behind the counter" loading="lazy"><figcaption>Owners like you</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-latte.webp" alt="" loading="lazy"><figcaption>Cafes</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/salon-curls.jpg" alt="" loading="lazy"><figcaption>Salons</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-grocer.webp" alt="" loading="lazy"><figcaption>Shops and retail</figcaption></figure><figure aria-hidden="true"><img src="assets/img/bakery-interior.webp" alt="" loading="lazy"><figcaption>Restaurants</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-protea.webp" alt="" loading="lazy"><figcaption>Florists</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/hero-shop-owner.jpg" alt="" loading="lazy"><figcaption>Owners like you</figcaption></figure></div>
       <div class="row row--words" data-dir="1" aria-hidden="true"><span>Clothing brands</span><i></i><span class=o>Car detailing</span><i></i><span>Real estate</span><i></i><span class=o>Cafes</span><i></i><span>Salons</span><i></i><span class=o>Trades</span><i></i><span>Clothing brands</span><i></i><span class=o>Car detailing</span><i></i><span>Real estate</span><i></i><span class=o>Cafes</span><i></i><span>Salons</span><i></i><span class=o>Trades</span><i></i><span>Clothing brands</span><i></i><span class=o>Car detailing</span><i></i><span>Real estate</span><i></i><span class=o>Cafes</span><i></i><span>Salons</span><i></i><span class=o>Trades</span><i></i></div>
       <div class="row" data-dir="-1"><figure aria-hidden="true"><img src="assets/img/gal-croissant.webp" alt="" loading="lazy"><figcaption>Bakeries</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/laptop-desk.jpg" alt="" loading="lazy"><figcaption>Offices and studios</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/salon-smile.jpg" alt="" loading="lazy"><figcaption>Beauty</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-loaves.webp" alt="" loading="lazy"><figcaption>Food and catering</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/bakery-cups.jpg" alt="" loading="lazy"><figcaption>Coffee bars</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/code-screen.jpg" alt="" loading="lazy"><figcaption>Built to load fast</figcaption></figure><figure><img src="assets/img/gal-croissant.webp" alt="A cappuccino and a croissant on a wooden table" loading="lazy"><figcaption>Bakeries</figcaption></figure><figure><img src="assets/photos/laptop-desk.jpg" alt="A laptop on a tidy desk" loading="lazy"><figcaption>Offices and studios</figcaption></figure><figure><img src="assets/photos/salon-smile.jpg" alt="A smiling woman with short hair" loading="lazy"><figcaption>Beauty</figcaption></figure><figure><img src="assets/img/gal-loaves.webp" alt="Seeded rye loaves in a stone oven" loading="lazy"><figcaption>Food and catering</figcaption></figure><figure><img src="assets/photos/bakery-cups.jpg" alt="Cups of coffee on a round table" loading="lazy"><figcaption>Coffee bars</figcaption></figure><figure><img src="assets/photos/code-screen.jpg" alt="Code on a laptop screen" loading="lazy"><figcaption>Built to load fast</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-croissant.webp" alt="" loading="lazy"><figcaption>Bakeries</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/laptop-desk.jpg" alt="" loading="lazy"><figcaption>Offices and studios</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/salon-smile.jpg" alt="" loading="lazy"><figcaption>Beauty</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-loaves.webp" alt="" loading="lazy"><figcaption>Food and catering</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/bakery-cups.jpg" alt="" loading="lazy"><figcaption>Coffee bars</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/code-screen.jpg" alt="" loading="lazy"><figcaption>Built to load fast</figcaption></figure></div>
+    </section>
+
+    <section class="sec" id="about" aria-labelledby="about-h">
+      <div class="panel about-panel" data-r>
+        <!-- Add your photo here: <img class="about__me" src="assets/img/me.webp" alt="Your name, founder of Main Door Studio"> -->
+        <div class="about__mark" aria-hidden="true"><img src="assets/logo-light.png" alt="" width="240" height="80"></div>
+        <div>
+          <p class="eyebrow">(ABOUT)</p>
+          <h2 id="about-h">One designer, start to finish</h2>
+          <p class="about__lead">Main Door Studio is a small web design studio based in Milwaukee. You work with one designer from the first call to launch day, with no hand-offs and no account managers. We work with businesses anywhere: clothing brands, car detailers, real estate agents, cafes, salons and trades.</p>
+          <ul class="facts">
+            <li><b>Fixed price</b><span>Set on the first call, before any work starts.</span></li>
+            <li><b>Yours to keep</b><span>The site, the domain, the words and the photos are in your name.</span></li>
+            <li><b>Built for phones</b><span>Every page is checked on phones, tablets and laptops.</span></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="sec" id="prices" aria-labelledby="prices-h">
@@ -488,6 +562,7 @@ footer a:hover { color: #fff; }
             <ul><li>Hosting and backups</li><li>Monthly content updates</li><li>Fixes within the week</li></ul>
           </article>
         </div>
+        <p class="price-note"><b>Not included:</b> your domain name (about $15 a year, registered in your name) and any paid booking or ordering service you choose to use. Every cost is named on the first call.</p>
       </div>
     </section>
 
@@ -512,10 +587,14 @@ footer a:hover { color: #fff; }
           <details><summary>Will my site look like a template?<i></i></summary><div class="ans"><p>No. Each site is designed around your business, your customers and your brand.</p></div></details>
           <details><summary>Do I own my website?<i></i></summary><div class="ans"><p>Yes. The domain, the words and the photos are yours to keep.</p></div></details>
           <details><summary>Can I update my website myself?<i></i></summary><div class="ans"><p>Yes. We show you how to update text, photos and hours, or we do it for you on the care plan.</p></div></details>
+          <details><summary>What’s not included in the price?<i></i></summary><div class="ans"><p>Your domain name, which costs about $15 a year and is registered in your name, and any paid booking or ordering service you choose. We name every cost on the first call, so there are no surprises.</p></div></details>
           <details><summary>What if I already have a website?<i></i></summary><div class="ans"><p>We redesign it and keep what works, like your address and the pages Google already knows.</p></div></details>
         </div>
       </div>
     </section>
+
+    <!-- Testimonial: paste a real client quote here when you have one.
+    <section class="quote" aria-label="What clients say"><figure class="panel"><blockquote>“Their words, exactly as they said them.”</blockquote><figcaption>Name, Business</figcaption></figure></section> -->
 
     <section class="close" aria-labelledby="close-h">
       <h2 id="close-h" class="close__big" data-r>Come <span>on</span> in</h2>
@@ -525,7 +604,7 @@ footer a:hover { color: #fff; }
 
     <footer>
       <img src="assets/logo-light.png" alt="Main Door Studio" width="240" height="80" style="width:auto">
-      <nav aria-label="Footer"><a href="#work">Work</a><a href="#prices">Prices</a><a href="#process">Process</a><a href="#questions">Questions</a><a href="credits.html">Photo credits</a></nav>
+      <nav aria-label="Footer"><a href="#work">Work</a><a href="#prices">Prices</a><a href="#process">Process</a><a href="#about">About</a><a href="#questions">Questions</a><a href="credits.html">Photo credits</a></nav>
       <span>&copy; 2026 Main Door Studio</span>
     </footer>
   </div>
@@ -549,6 +628,17 @@ footer a:hover { color: #fff; }
   addEventListener('resize', () => moveTo(current));
   document.fonts && document.fonts.ready.then(() => moveTo(current));
 
+  // phone menu
+  const mb = document.querySelector('.menu-btn'), sheet = document.getElementById('sheet');
+  const setMenu = (open) => { mb.setAttribute('aria-expanded', String(open)); sheet.classList.toggle('open', open); sheet.inert = !open; };
+  mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
+  sheet.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+  // phones see three sites first
+  const moreBtn = document.querySelector('.more .btn');
+  moreBtn.addEventListener('click', () => { const st = document.querySelector('.stack'); const all = st.classList.toggle('all'); moreBtn.textContent = all ? 'Show fewer' : 'See all five sites'; moreBtn.setAttribute('aria-expanded', String(all)); });
+
   // count-ups
   const count = (el) => { const to = +el.dataset.count; if (reduce || to < 10) { el.textContent = to; return; } const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
 
@@ -558,7 +648,6 @@ footer a:hover { color: #fff; }
     if (reduce) return;
     const E = 'cubic-bezier(.22,1,.36,1)';
     document.querySelectorAll('.title i').forEach((el, i) => el.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 1000, delay: 120 + i * 110, easing: E, fill: 'both' }));
-    document.querySelector('.title sup').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 600, fill: 'both' });
     document.querySelector('.hero__photo img').animate([{ opacity: 0, transform: 'translateY(40px)', filter: 'blur(14px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 1300, easing: E, fill: 'both' });
     document.querySelector('.plate').animate([{ opacity: 0, transform: 'translateY(16px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 650, easing: E, fill: 'both' });
     document.querySelectorAll('[data-in], .trades').forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: 300 + i * 55, easing: E, fill: 'both' }));
