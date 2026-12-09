@@ -130,21 +130,60 @@ ul { margin: 0; padding: 0; list-style: none; }
 .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: max(12px, calc(13 * var(--u))); color: #a9a9a9; letter-spacing: .04em; margin-bottom: calc(18 * var(--u)); }
 .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 
-/* work */
-.works { display: grid; grid-template-columns: 1.35fr 1fr 1fr; grid-auto-rows: calc(300 * var(--u)); gap: calc(10 * var(--u)); }
-.w { position: relative; border-radius: calc(8 * var(--u)); overflow: hidden; background: #1a1a1a; transition: transform .5s var(--ease); }
-.w:first-child { grid-row: span 2; }
-.w img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; filter: grayscale(1); transition: filter .6s ease, transform .8s var(--ease); }
-.w::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgb(0 0 0 / .8) 62%, rgb(0 0 0 / .95)); }
-.w__t { position: absolute; z-index: 1; left: calc(18 * var(--u)); right: calc(18 * var(--u)); bottom: calc(16 * var(--u)); display: flex; justify-content: space-between; align-items: end; gap: 12px; }
-.w__t b { display: block; font-size: max(16px, calc(20 * var(--u))); font-weight: 500; letter-spacing: -.01em; }
-.w__t small { color: #aaa; font-size: max(12px, calc(13 * var(--u))); }
-.w__t i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #000; flex: none; transition: transform .45s var(--ease), background .2s; }
-.w__t i svg { width: 14px; height: 14px; }
-.w:hover { transform: translateY(calc(-6 * var(--u))); }
-.w:hover img { filter: grayscale(0); transform: scale(1.03); }
-.w:hover .w__t i { transform: rotate(45deg); background: var(--accent); }
-.w__label { position: absolute; z-index: 1; top: calc(14 * var(--u)); left: calc(14 * var(--u)); padding: 4px 10px; border-radius: 999px; background: rgb(0 0 0 / .55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 12px; color: #ddd; }
+/* work: browser windows that stack as you scroll; each page scrolls itself */
+.work-head { width: var(--wrap); margin: 0 auto calc(10 * var(--u)); display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+.work-head h2 { font-size: calc(55 * var(--u)); line-height: 1.02; letter-spacing: -.035em; font-weight: 500; }
+.work-head p { max-width: 36ch; color: #a9a9a9; font-size: max(14px, calc(15 * var(--u))); }
+.stack { position: relative; padding-bottom: 8vh; }
+.slot { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; justify-content: center; align-items: flex-start; padding-top: clamp(80px, 11vh, 120px); }
+.slot:last-child { height: auto; min-height: 0; }
+.card { --fh: calc(470 * var(--u)); position: relative; top: calc(var(--i) * 22px); width: var(--wrap); display: grid; grid-template-columns: 1.55fr 1fr; gap: calc(36 * var(--u)); align-items: stretch;
+  padding: calc(16 * var(--u)); border-radius: calc(22 * var(--u)); background: #0d0d0d; box-shadow: inset 0 0 0 1px var(--hair-2), 0 -30px 60px -30px rgb(0 0 0 / .9); transform-origin: top center; will-change: transform; }
+.card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: var(--dim, 0); pointer-events: none; }
+.browser { display: block; border-radius: calc(12 * var(--u)); overflow: hidden; background: #1b1b1b; box-shadow: 0 0 0 1px rgb(255 255 255 / .08); position: relative; cursor: none; }
+.browser__bar { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; background: #1f1f1f; border-bottom: 1px solid rgb(255 255 255 / .06); }
+.browser__bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3a; }
+.browser__bar i:first-child { background: #ff5f57; } .browser__bar i:nth-child(2) { background: #febc2e; } .browser__bar i:nth-child(3) { background: #28c840; }
+.browser__url { margin: 0 auto; transform: translateX(-24px); display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px; border-radius: 6px; background: #2a2a2a; color: #9a9a9a; font-size: 12px; max-width: 60%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.browser__url svg { width: 11px; height: 11px; flex: none; }
+.browser__view { position: relative; height: var(--fh); overflow: hidden; background: #fff; }
+.browser__view img { width: 100%; height: auto; transform: translate3d(0, 0, 0); }
+.card.play .browser__view img { animation: peek var(--dur, 18s) cubic-bezier(.45, 0, .55, 1) 600ms infinite alternate; }
+.browser:hover .browser__view img { animation-play-state: paused; }
+@keyframes peek { 0%, 8% { transform: translate3d(0, 0, 0); } 92%, 100% { transform: translate3d(0, calc(-100% + var(--fh)), 0); } }
+.browser__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgb(0 0 0 / .08); }
+.browser__progress b { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+.card.play .browser__progress b { animation: prog var(--dur, 18s) cubic-bezier(.45, 0, .55, 1) 600ms infinite alternate; }
+.browser:hover .browser__progress b { animation-play-state: paused; }
+@keyframes prog { 0%, 8% { transform: scaleX(0); } 92%, 100% { transform: scaleX(1); } }
+.info { display: flex; flex-direction: column; gap: calc(16 * var(--u)); padding: calc(22 * var(--u)) calc(16 * var(--u)) calc(14 * var(--u)) 0; }
+.info__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--grey); font-size: max(12px, calc(13 * var(--u))); }
+.chip { padding: 4px 11px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--hair-2); color: #ddd; font-size: 12px; }
+.chip--client { background: var(--accent); color: #111; box-shadow: none; }
+.info h3 { font-family: "Archivo", sans-serif; font-stretch: 112%; font-weight: 640; text-transform: uppercase; letter-spacing: -.045em; line-height: .9; font-size: calc(50 * var(--u)); margin-top: auto; }
+.info__type { color: var(--grey); font-size: max(13px, calc(14 * var(--u))); letter-spacing: .02em; }
+.info p.desc { color: #bdbdbd; font-size: max(15px, calc(17 * var(--u))); line-height: 1.5; }
+.feats { display: flex; flex-wrap: wrap; gap: 6px; }
+.feats li { padding: 6px 12px; border-radius: 999px; background: #1a1a1a; color: #cfcfcf; font-size: max(12px, calc(13 * var(--u))); }
+.info .btn { align-self: flex-start; margin-top: calc(8 * var(--u)); }
+.cursor { position: fixed; left: 0; top: 0; z-index: 60; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; background: var(--accent); color: #111; display: grid; place-items: center; text-align: center; font: 600 13px/1.1 "Inter Tight", sans-serif; pointer-events: none; transform: translate3d(-200px, -200px, 0); transition: scale .35s var(--ease); scale: 0; }
+.cursor.on { scale: 1; }
+@media (hover: none), (pointer: coarse) { .browser { cursor: pointer; } .cursor { display: none; } }
+
+/* photos: two rows of real photographs slide opposite ways as you scroll, with the trades in between */
+.photos { overflow: hidden; padding: calc(60 * var(--u)) 0 calc(130 * var(--u)); display: grid; gap: 12px; }
+.photos__head { text-align: center; width: var(--wrap); margin: 0 auto calc(40 * var(--u)); display: grid; justify-items: center; }
+.photos__head h2 { font-size: calc(55 * var(--u)); line-height: 1.02; letter-spacing: -.035em; font-weight: 500; max-width: 18ch; }
+.row { display: flex; gap: 12px; width: max-content; will-change: transform; transform: translate3d(-33.333%, 0, 0); }
+.row figure { position: relative; margin: 0; width: calc(420 * var(--u)); height: calc(280 * var(--u)); min-width: 250px; min-height: 166px; flex: none; border-radius: 14px; overflow: hidden; background: #1a1a1a; }
+.row img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter .7s ease, transform 1s var(--ease); }
+.row figure:hover img { filter: grayscale(0); transform: scale(1.05); }
+.row figcaption { position: absolute; left: 12px; bottom: 12px; padding: 5px 12px; border-radius: 999px; background: rgb(0 0 0 / .6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #eee; font-size: 13px; }
+.row--words { gap: 0; align-items: center; padding: calc(14 * var(--u)) 0; }
+.row--words span { font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 640; text-transform: uppercase; letter-spacing: -.04em; font-size: calc(78 * var(--u)); line-height: 1; white-space: nowrap; padding: 0 .28em; color: var(--text); }
+.row--words span.o { color: transparent; -webkit-text-stroke: 1px rgb(255 255 255 / .45); }
+.row--words i { width: .22em; height: .22em; flex: none; border-radius: 50%; background: var(--accent); font-size: calc(78 * var(--u)); }
+.magnet { display: inline-block; }
 
 /* prices */
 .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(10 * var(--u)); }
@@ -234,9 +273,16 @@ footer a:hover { color: #fff; }
   .panel { padding: 18px; border-radius: 12px; }
   .sec__head { flex-direction: column; align-items: start; }
   .sec__head h2 { font-size: 38px; }
-  .works { grid-template-columns: 1fr 1fr; grid-auto-rows: 230px; }
-  .w:first-child { grid-column: span 2; grid-row: auto; }
-  .w__t b { font-size: 15px; } .w__t i { display: none; }
+  .work-head { flex-direction: column; align-items: start; }
+  .work-head h2, .photos__head h2 { font-size: 38px; }
+  .slot { padding-top: 64px; }
+  .card { --fh: 250px; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 10px; border-radius: 16px; top: calc(var(--i) * 12px); }
+  .browser__bar { height: 30px; } .browser__bar i { width: 8px; height: 8px; }
+  .info { padding: 12px 8px 8px; gap: 10px; }
+  .info h3 { font-size: 30px; margin-top: 0; }
+  .info p.desc { font-size: 15px; }
+  .feats li:nth-child(n+3) { display: none; }
+  .row--words span, .row--words i { font-size: 40px; }
   .prices, .steps { grid-template-columns: minmax(0, 1fr); }
   .p { min-height: 0; padding: 22px; }
   .p .amt { font-size: 52px; }
@@ -249,12 +295,14 @@ footer a:hover { color: #fff; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .row { transform: translate3d(-20%, 0, 0); }
   .js [data-r] { opacity: 1; transform: none; }
   .statement p.big span { color: var(--text); }
 }
 </style>
 </head>
 <body>
+<div class="cursor" aria-hidden="true">Open<br>site</div>
 <main>
   <section class="hero" aria-labelledby="h1">
     <h1 id="h1" class="sr">Main Door Studio: websites for small businesses</h1>
@@ -327,20 +375,90 @@ footer a:hover { color: #fff; }
       <p class="sub" data-r>One designer from the first call to launch day.<br><em>The site and the domain are always yours.</em></p>
     </section>
 
-    <section class="sec" id="work" aria-labelledby="work-h">
-      <div class="panel" data-r>
-        <div class="sec__head">
-          <div><p class="eyebrow">(WORK)</p><h2 id="work-h">Sites we’ve built</h2></div>
-          <p>A real client site, our first studio site and three concept sites. Each one has its own look, made for its own customers.</p>
-        </div>
-        <div class="works">
-          <a class="w" href="work/triple-load/index.html"><img src="assets/img/card-triple-load.webp" alt="Triple Load Hauling site on a phone" width="720" height="960" loading="lazy"><span class="w__label">Client site</span><span class="w__t"><span><b>Triple Load Hauling</b><small>Junk removal · Free quotes</small></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></a>
-          <a class="w" href="work/original/index.html"><img src="assets/img/card-original.webp" alt="Main Door Studio's first site on a phone" width="720" height="960" loading="lazy"><span class="w__label">Our site</span><span class="w__t"><span><b>Main Door Studio</b><small>Booking</small></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></a>
-          <a class="w" href="work/oak-hollow.html"><img src="assets/img/card-oak-hollow.webp" alt="Oak Hollow Bakery site on a phone" width="720" height="960" loading="lazy"><span class="w__label">Concept</span><span class="w__t"><span><b>Oak Hollow</b><small>Bakery · Order ahead</small></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></a>
-          <a class="w" href="work/lark-lane.html"><img src="assets/img/card-lark-lane.webp" alt="Lark Lane Salon site on a phone" width="720" height="960" loading="lazy"><span class="w__label">Concept</span><span class="w__t"><span><b>Lark Lane</b><small>Salon · Booking</small></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></a>
-          <a class="w" href="work/halvorsen.html"><img src="assets/img/card-halvorsen.webp" alt="Halvorsen Plumbing site on a phone" width="720" height="960" loading="lazy"><span class="w__label">Concept</span><span class="w__t"><span><b>Halvorsen</b><small>Plumbing · Same-day booking</small></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></a>
-        </div>
+    <section id="work" aria-labelledby="work-h">
+      <div class="work-head" data-r>
+        <div><p class="eyebrow">(WORK)</p><h2 id="work-h">Sites we’ve built</h2></div>
+        <p>A real client site, our first studio site and three concept sites. Each page scrolls by itself, so you can see the whole thing. Hover to pause.</p>
       </div>
+      <div class="stack">
+        <div class="slot"><article class="card" style="--i:0;--dur:22s" aria-labelledby="w0">
+          <a class="browser" href="work/triple-load/index.html" tabindex="-1" aria-hidden="true">
+            <span class="browser__bar"><i></i><i></i><i></i><span class="browser__url"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M3 5.5h6v4.5H3z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Triple Load Hauling</span></span>
+            <span class="browser__view" style="display:block"><img src="assets/img/full-triple-load.webp" alt="" width="960" height="2950" loading="lazy"><span class="browser__progress"><b></b></span></span>
+          </a>
+          <div class="info">
+            <p class="info__top"><span>01 / 05</span><span class="chip chip--client">Client site</span></p>
+            <h3 id="w0">Triple Load Hauling</h3>
+            <p class="info__type">Junk removal</p>
+            <p class="desc">A junk removal site with a three-step quote builder and a trailer that fills up as you pick your load.</p>
+            <ul class="feats"><li>Free quote builder</li><li>Call and text buttons</li><li>Built for phones first</li></ul>
+            <span class="magnet"><a class="btn btn--light" href="work/triple-load/index.html">Open the site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+          </div>
+        </article></div>
+        <div class="slot"><article class="card" style="--i:1;--dur:30s" aria-labelledby="w1">
+          <a class="browser" href="work/original/index.html" tabindex="-1" aria-hidden="true">
+            <span class="browser__bar"><i></i><i></i><i></i><span class="browser__url"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M3 5.5h6v4.5H3z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Main Door Studio</span></span>
+            <span class="browser__view" style="display:block"><img src="assets/img/full-original.webp" alt="" width="960" height="5200" loading="lazy"><span class="browser__progress"><b></b></span></span>
+          </a>
+          <div class="info">
+            <p class="info__top"><span>02 / 05</span><span class="chip ">Our first site</span></p>
+            <h3 id="w1">Main Door Studio</h3>
+            <p class="info__type">Web design studio</p>
+            <p class="desc">Our first studio site: bright, bold and built around one button to book a free call.</p>
+            <ul class="feats"><li>Booking</li><li>Before and after slider</li><li>Simple pricing</li></ul>
+            <span class="magnet"><a class="btn btn--light" href="work/original/index.html">Open the site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+          </div>
+        </article></div>
+        <div class="slot"><article class="card" style="--i:2;--dur:18s" aria-labelledby="w2">
+          <a class="browser" href="work/oak-hollow.html" tabindex="-1" aria-hidden="true">
+            <span class="browser__bar"><i></i><i></i><i></i><span class="browser__url"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M3 5.5h6v4.5H3z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Oak Hollow Bakery</span></span>
+            <span class="browser__view" style="display:block"><img src="assets/img/full-oak-hollow.webp" alt="" width="960" height="2246" loading="lazy"><span class="browser__progress"><b></b></span></span>
+          </a>
+          <div class="info">
+            <p class="info__top"><span>03 / 05</span><span class="chip ">Concept</span></p>
+            <h3 id="w2">Oak Hollow Bakery</h3>
+            <p class="info__type">Bakery and cafe</p>
+            <p class="desc">A bakery site built around one job: get regulars to order ahead of the morning line.</p>
+            <ul class="feats"><li>Order ahead</li><li>Daily menu board</li><li>Hours and location</li></ul>
+            <span class="magnet"><a class="btn btn--light" href="work/oak-hollow.html">Open the site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+          </div>
+        </article></div>
+        <div class="slot"><article class="card" style="--i:3;--dur:16s" aria-labelledby="w3">
+          <a class="browser" href="work/lark-lane.html" tabindex="-1" aria-hidden="true">
+            <span class="browser__bar"><i></i><i></i><i></i><span class="browser__url"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M3 5.5h6v4.5H3z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Lark Lane Salon</span></span>
+            <span class="browser__view" style="display:block"><img src="assets/img/full-lark-lane.webp" alt="" width="960" height="1867" loading="lazy"><span class="browser__progress"><b></b></span></span>
+          </a>
+          <div class="info">
+            <p class="info__top"><span>04 / 05</span><span class="chip ">Concept</span></p>
+            <h3 id="w3">Lark Lane Salon</h3>
+            <p class="info__type">Hair salon</p>
+            <p class="desc">A salon site with a clear price card and a booking button on every screen.</p>
+            <ul class="feats"><li>Online booking</li><li>Price card</li><li>Stylist profiles</li></ul>
+            <span class="magnet"><a class="btn btn--light" href="work/lark-lane.html">Open the site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+          </div>
+        </article></div>
+        <div class="slot"><article class="card" style="--i:4;--dur:14s" aria-labelledby="w4">
+          <a class="browser" href="work/halvorsen.html" tabindex="-1" aria-hidden="true">
+            <span class="browser__bar"><i></i><i></i><i></i><span class="browser__url"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M3 5.5h6v4.5H3z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Halvorsen Plumbing</span></span>
+            <span class="browser__view" style="display:block"><img src="assets/img/full-halvorsen.webp" alt="" width="960" height="1502" loading="lazy"><span class="browser__progress"><b></b></span></span>
+          </a>
+          <div class="info">
+            <p class="info__top"><span>05 / 05</span><span class="chip ">Concept</span></p>
+            <h3 id="w4">Halvorsen Plumbing</h3>
+            <p class="info__type">Plumbing</p>
+            <p class="desc">A plumbing site where a homeowner with a leak picks a same-day time in two taps.</p>
+            <ul class="feats"><li>Same-day booking</li><li>Emergency call button</li><li>Service list</li></ul>
+            <span class="magnet"><a class="btn btn--light" href="work/halvorsen.html">Open the site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+          </div>
+        </article></div>
+      </div>
+    </section>
+
+    <section class="photos" aria-labelledby="photos-h">
+      <div class="photos__head" data-r><p class="eyebrow">(FOR ANY BUSINESS)</p><h2 id="photos-h">A website for any kind of business</h2></div>
+      <div class="row" data-dir="1"><figure aria-hidden="true"><img src="assets/img/gal-latte.webp" alt="" loading="lazy"><figcaption>Cafes</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/salon-curls.jpg" alt="" loading="lazy"><figcaption>Salons</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-grocer.webp" alt="" loading="lazy"><figcaption>Shops and retail</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/bakery-interior.jpg" alt="" loading="lazy"><figcaption>Restaurants</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-protea.webp" alt="" loading="lazy"><figcaption>Florists</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/hero-shop-owner.jpg" alt="" loading="lazy"><figcaption>Owners like you</figcaption></figure><figure><img src="assets/img/gal-latte.webp" alt="Milk poured into a cup of latte art" loading="lazy"><figcaption>Cafes</figcaption></figure><figure><img src="assets/photos/salon-curls.jpg" alt="A woman with long, defined curls" loading="lazy"><figcaption>Salons</figcaption></figure><figure><img src="assets/img/gal-grocer.webp" alt="A woven basket of fresh vegetables" loading="lazy"><figcaption>Shops and retail</figcaption></figure><figure><img src="assets/photos/bakery-interior.jpg" alt="A busy dining room" loading="lazy"><figcaption>Restaurants</figcaption></figure><figure><img src="assets/img/gal-protea.webp" alt="Copper and green flower buds in a black bucket" loading="lazy"><figcaption>Florists</figcaption></figure><figure><img src="assets/photos/hero-shop-owner.jpg" alt="A smiling cafe owner behind the counter" loading="lazy"><figcaption>Owners like you</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-latte.webp" alt="" loading="lazy"><figcaption>Cafes</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/salon-curls.jpg" alt="" loading="lazy"><figcaption>Salons</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-grocer.webp" alt="" loading="lazy"><figcaption>Shops and retail</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/bakery-interior.jpg" alt="" loading="lazy"><figcaption>Restaurants</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-protea.webp" alt="" loading="lazy"><figcaption>Florists</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/hero-shop-owner.jpg" alt="" loading="lazy"><figcaption>Owners like you</figcaption></figure></div>
+      <div class="row row--words" data-dir="1" aria-hidden="true"><span>Clothing brands</span><i></i><span class=o>Car detailing</span><i></i><span>Real estate</span><i></i><span class=o>Cafes</span><i></i><span>Salons</span><i></i><span class=o>Trades</span><i></i><span>Clothing brands</span><i></i><span class=o>Car detailing</span><i></i><span>Real estate</span><i></i><span class=o>Cafes</span><i></i><span>Salons</span><i></i><span class=o>Trades</span><i></i><span>Clothing brands</span><i></i><span class=o>Car detailing</span><i></i><span>Real estate</span><i></i><span class=o>Cafes</span><i></i><span>Salons</span><i></i><span class=o>Trades</span><i></i></div>
+      <div class="row" data-dir="-1"><figure aria-hidden="true"><img src="assets/img/gal-croissant.webp" alt="" loading="lazy"><figcaption>Bakeries</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/laptop-desk.jpg" alt="" loading="lazy"><figcaption>Offices and studios</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/salon-smile.jpg" alt="" loading="lazy"><figcaption>Beauty</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-loaves.webp" alt="" loading="lazy"><figcaption>Food and catering</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/bakery-cups.jpg" alt="" loading="lazy"><figcaption>Coffee bars</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/code-screen.jpg" alt="" loading="lazy"><figcaption>Built to load fast</figcaption></figure><figure><img src="assets/img/gal-croissant.webp" alt="A cappuccino and a croissant on a wooden table" loading="lazy"><figcaption>Bakeries</figcaption></figure><figure><img src="assets/photos/laptop-desk.jpg" alt="A laptop on a tidy desk" loading="lazy"><figcaption>Offices and studios</figcaption></figure><figure><img src="assets/photos/salon-smile.jpg" alt="A smiling woman with short hair" loading="lazy"><figcaption>Beauty</figcaption></figure><figure><img src="assets/img/gal-loaves.webp" alt="Seeded rye loaves in a stone oven" loading="lazy"><figcaption>Food and catering</figcaption></figure><figure><img src="assets/photos/bakery-cups.jpg" alt="Cups of coffee on a round table" loading="lazy"><figcaption>Coffee bars</figcaption></figure><figure><img src="assets/photos/code-screen.jpg" alt="Code on a laptop screen" loading="lazy"><figcaption>Built to load fast</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-croissant.webp" alt="" loading="lazy"><figcaption>Bakeries</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/laptop-desk.jpg" alt="" loading="lazy"><figcaption>Offices and studios</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/salon-smile.jpg" alt="" loading="lazy"><figcaption>Beauty</figcaption></figure><figure aria-hidden="true"><img src="assets/img/gal-loaves.webp" alt="" loading="lazy"><figcaption>Food and catering</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/bakery-cups.jpg" alt="" loading="lazy"><figcaption>Coffee bars</figcaption></figure><figure aria-hidden="true"><img src="assets/photos/code-screen.jpg" alt="" loading="lazy"><figcaption>Built to load fast</figcaption></figure></div>
     </section>
 
     <section class="sec" id="prices" aria-labelledby="prices-h">
@@ -467,6 +585,58 @@ footer a:hover { color: #fff; }
   };
   if (reduce) words.forEach((w) => w.classList.add('lit'));
   else { addEventListener('scroll', paint, { passive: true }); paint(); }
+
+  // work: cards stack and the ones underneath shrink and dim
+  const stack = document.querySelector('.stack'), cards = [...stack.querySelectorAll('.card')], n = cards.length;
+  const stackUpdate = () => {
+    const r = stack.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    cards.forEach((c, i) => {
+      const target = 1 - (n - 1 - i) * 0.035;
+      const t = Math.min(1, Math.max(0, (p - i / n) / (1 - i / n)));
+      c.style.transform = `scale(${1 + (target - 1) * t})`;
+      c.style.setProperty('--dim', ((n - 1 - i) * 0.12 * t).toFixed(3));
+    });
+  };
+  // each page only scrolls itself while its card is on screen
+  const playIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('play', e.isIntersecting && !reduce)), { threshold: 0.25 });
+  cards.forEach((c) => playIO.observe(c));
+
+  // photos and trades slide opposite ways as you scroll
+  const photos = document.querySelector('.photos'), rows = [...photos.querySelectorAll('.row')];
+  const rowsUpdate = () => {
+    const off = (innerHeight - photos.getBoundingClientRect().top) * (phone.matches ? .18 : .3);
+    rows.forEach((row) => { row.style.transform = `translate3d(calc(-33.333% + ${off * +row.dataset.dir}px),0,0)`; });
+  };
+  if (!reduce) {
+    let tk = false;
+    const onScroll = () => { if (tk) return; tk = true; requestAnimationFrame(() => { tk = false; stackUpdate(); rowsUpdate(); }); };
+    addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
+    stackUpdate(); rowsUpdate();
+  }
+
+  // the "Open site" cursor follows the pointer over a page preview
+  const cur = document.querySelector('.cursor');
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    let cx = -200, cy = -200, tx = -200, ty = -200, loop = 0;
+    const tick = () => { cx += (tx - cx) * .2; cy += (ty - cy) * .2; cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; loop = Math.abs(tx - cx) + Math.abs(ty - cy) > .3 ? requestAnimationFrame(tick) : 0; };
+    document.querySelectorAll('.browser').forEach((b) => {
+      b.addEventListener('pointerenter', (e) => { cx = tx = e.clientX; cy = ty = e.clientY; cur.classList.add('on'); if (!loop) loop = requestAnimationFrame(tick); });
+      b.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; if (!loop) loop = requestAnimationFrame(tick); });
+      b.addEventListener('pointerleave', () => cur.classList.remove('on'));
+    });
+  } else document.querySelectorAll('.browser').forEach((b) => b.removeAttribute('tabindex'));
+
+  // buttons drift toward the pointer
+  if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+    document.querySelectorAll('.close .btn, .about .btn').forEach((btn) => { const w = document.createElement('span'); w.className = 'magnet'; btn.before(w); w.append(btn); });
+    const mags = [...document.querySelectorAll('.magnet')].map((w) => ({ w, el: w.firstElementChild, on: false }));
+    let mx = 0, my = 0, mr = 0;
+    const upd = () => { mr = 0; mags.forEach((m) => { const r = m.w.getBoundingClientRect(); const dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2);
+      if (Math.abs(dx) < r.width / 2 + 60 && Math.abs(dy) < r.height / 2 + 60) { if (!m.on) { m.on = true; m.el.style.transition = 'transform .3s ease-out'; } m.el.style.transform = `translate3d(${dx / 3}px,${dy / 3}px,0)`; }
+      else if (m.on) { m.on = false; m.el.style.transition = 'transform .6s ease-in-out'; m.el.style.transform = ''; } }); };
+    addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; if (!mr) mr = requestAnimationFrame(upd); }, { passive: true });
+  }
 
   // sections rise in as they arrive
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
